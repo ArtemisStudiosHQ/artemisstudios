@@ -1,0 +1,16 @@
+[
+  {
+    "id": "artemis-pos",
+    "name": "Artemis POS",
+    "category": "business",
+    "type": "Business management",
+    "phase": "gibbous",
+    "summary": "A local-first point of sale system for managing products, stock, sales, staff, reports, and day-to-day business operations.",
+    "description": "Artemis POS brings the essential parts of running a business into one practical workspace. It is designed to work locally and keep core operations available without relying on an internet connection.",
+    "features": ["Product and inventory management", "Sales, receipts, and refunds", "Staff, attendance, and salary tools", "Reports, backups, and restore"],
+    "platforms": ["Desktop", "Offline capable"],
+    "accent": "violet",
+    "downloadUrl": "",
+    "projectUrl": ""
+  }
+]
