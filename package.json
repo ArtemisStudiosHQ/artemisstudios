@@ -1,0 +1,9 @@
+{
+  "name": "artemis-studios-site-and-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "WEBSITE_DIR=. node ../Artemis-Studios-Gateway/tenant-server.mjs"
+  }
+}
