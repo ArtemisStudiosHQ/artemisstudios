@@ -88,14 +88,28 @@ let introStart = performance.now();
 let frame = 0, running = false, drawQueued = false;
 const pointer = { x: -9999, y: -9999, nx: 0, ny: 0, active: false, amount: 0 };
 
+// The tallest the screen gets: the height with the phone's address bar and toolbar tucked away.
+// Sizing the sky to this keeps it edge to edge while those bars grow and shrink during scrolling.
+let tallProbe = null;
+function tallestViewport() {
+  if (!tallProbe) {
+    tallProbe = document.createElement('div');
+    tallProbe.setAttribute('aria-hidden', 'true');
+    tallProbe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';
+    document.body.appendChild(tallProbe);
+  }
+  return Math.max(tallProbe.offsetHeight || 0, window.innerHeight || 0);
+}
+
 function buildSky() {
   if (!ctx) return;
   // A tab that loads hidden or at zero size reports 0 here; use a typical size until
   // the real one arrives (the resize handler rebuilds), so the maths never hits 0/0.
-  W = root.clientWidth || window.innerWidth || 1280; H = window.innerHeight || root.clientHeight || 800;
+  W = root.clientWidth || window.innerWidth || 1280; H = tallestViewport() || root.clientHeight || 800;
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
+  root.style.setProperty('--sky-h', `${H}px`);
 
   const rand = rng(20261119);
   const portrait = H > W * 1.15;
@@ -327,7 +341,8 @@ if (canvas && ctx) {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
       // Mobile browsers resize when the address bar hides; only rebuild when the width changes or height jumps a lot.
-      if (root.clientWidth !== lastW || Math.abs(window.innerHeight - H) > 140 || W !== root.clientWidth) { lastW = root.clientWidth; buildSky(); requestDraw(); }
+      // The sky is already as tall as the screen can get, so the bars sliding in and out never uncover an edge.
+      if (root.clientWidth !== lastW || W !== root.clientWidth || tallestViewport() > H + 1) { lastW = root.clientWidth; buildSky(); requestDraw(); }
     }, 120);
   });
   new MutationObserver(() => {
