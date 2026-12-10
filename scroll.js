@@ -68,7 +68,7 @@ async function start() {
   // ── Smooth scrolling ──
   let lenis = null;
   try {
-    const { default: Lenis } = await import('https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.mjs');
+    const { default: Lenis } = await import('./vendor/lenis-1.1.13.mjs');
     lenis = new Lenis({ lerp: 0.085, smoothWheel: true, wheelMultiplier: 0.9 });
     if (root.classList.contains('word-intro') && !window.__artemisIntroDone) {
       lenis.stop();

@@ -83,33 +83,78 @@
 .store-badge small { color: var(--muted); font-size: .72rem; font-weight: 550; }
 .store-badge b { font-size: 1rem; font-weight: 700; font-variation-settings: "wdth" 110; letter-spacing: -.01em; }
 
-/* Screenshots: one strip that runs off the right edge */
-.shot-strip {
+/* Screenshots: a gallery of framed shots. The current one is bright, the next one peeks in from the edge. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shots-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.shots-head .page-h { margin-bottom: 0; }
+.shots-nav { display: flex; align-items: center; gap: .5rem; }
+.shots-count { min-width: 3.5rem; margin-right: .25rem; white-space: nowrap; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; text-align: right; }
+.shots-count b { color: var(--ink); font-weight: 700; }
+.shots-arrow { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--glass), rgba(123, 98, 236, .16); color: var(--ink); cursor: pointer; transition: transform .4s var(--spring), border-color .2s, opacity .2s; }
+.shots-arrow:hover:not(:disabled) { border-color: var(--violet); transform: scale(1.06); }
+.shots-arrow:disabled { opacity: .35; cursor: default; }
+.shots-arrow svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* The section has the page gutter on both sides (blend.css), so the row reaches out by two gutters
+   to run edge to edge, and the first shot still lines up with the heading. */
+.page-section.shots { overflow-x: visible; }
+.shot-track {
+  --edge: calc(2 * var(--gutter));
+  --card-w: clamp(20rem, 46vw, 44rem);
   display: flex;
-  gap: clamp(.75rem, 1.2vw, 1.25rem);
-  margin-right: calc(-1 * var(--gutter));
-  padding: .25rem var(--gutter) 1rem 0;
+  align-items: flex-start;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin: clamp(1.1rem, 2.5vh, 1.6rem) calc(-1 * var(--edge)) 0;
+  padding: .5rem var(--edge) 1.25rem;
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-left: 0;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line-strong) transparent;
+  scroll-padding-inline: var(--edge);
+  scrollbar-width: none;
+  /* Shots fade out at the page edges instead of being cut off */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--edge), #000 calc(100% - var(--edge)), transparent 100%);
 }
-.shot {
-  flex: none;
-  height: clamp(13rem, 28vw, 24rem);
+.shot-track::-webkit-scrollbar { display: none; }
+.shot-track:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; border-radius: var(--radius-md); }
+
+.shot-card { flex: none; width: var(--card-w); margin: 0; scroll-snap-align: start; opacity: .5; transform: scale(.965); transform-origin: left center; transition: opacity .5s ease, transform .6s var(--spring); }
+.shot-card.is-active { opacity: 1; transform: none; }
+.shot-card.is-tall { width: min(15rem, 58vw); }
+
+/* The frame: the site's glass panel with a small window bar, so a shot reads as part of the page */
+.shot-frame {
+  position: relative;
+  display: block;
+  width: 100%;
   padding: 0;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(201, 187, 255, .26);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--sky-2);
+  background: var(--glass), linear-gradient(180deg, rgba(123, 98, 236, .28), rgba(36, 25, 109, .6));
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .14) inset, 0 28px 60px -28px rgba(10, 4, 60, .9), 0 0 0 1px rgba(165, 139, 255, .06);
   cursor: zoom-in;
-  scroll-snap-align: start;
-  transition: transform .5s var(--spring), border-color .3s;
+  transition: border-color .3s, box-shadow .4s;
 }
-.shot:hover { transform: translateY(-3px); border-color: var(--line-strong); }
-.shot img { height: 100%; width: auto; max-width: none; object-fit: contain; }
-.shot img:not([src]) { width: 20rem; }
+.shot-card.is-active .shot-frame { border-color: rgba(214, 204, 255, .42); box-shadow: 0 1px 0 rgba(255, 255, 255, .18) inset, 0 34px 70px -30px rgba(10, 4, 60, .95), 0 0 48px -18px rgba(165, 139, 255, .55); }
+.shot-frame:hover { border-color: var(--violet); }
+.shot-frame:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.shot-bar { display: flex; gap: .32rem; padding: .55rem .75rem; border-bottom: 1px solid rgba(214, 204, 255, .14); background: rgba(255, 255, 255, .04); }
+.shot-bar i { width: .42rem; height: .42rem; border-radius: 50%; background: rgba(214, 204, 255, .35); }
+.shot-card.is-tall .shot-bar { justify-content: center; }
+.shot-card.is-tall .shot-bar i:not(:first-child) { display: none; }
+.shot-card.is-tall .shot-bar i:first-child { width: 2.2rem; border-radius: 1rem; }
+.shot-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 16 / 10); object-fit: cover; background: rgba(20, 12, 80, .5); opacity: 0; transition: opacity .5s ease; }
+.shot-card.is-loaded .shot-frame img { opacity: 1; }
+.shot-card figcaption { margin-top: .7rem; padding-inline: .2rem; color: var(--muted); font-size: .92rem; line-height: 1.35; transition: color .3s; }
+.shot-card.is-active figcaption { color: var(--ink-soft); }
+
+.shots-progress { height: 2px; margin-top: .2rem; border-radius: 2px; background: rgba(214, 204, 255, .14); overflow: hidden; }
+.shots-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), #ffffff); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--spring); }
+
+@media (prefers-reduced-motion: reduce) {
+  .shot-card, .shot-card .shot-frame, .shots-progress span, .shot-frame img { transition: none; }
+}
 
 /* About, features and the facts beside them */
 .p-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); align-items: start; gap: 3rem clamp(2rem, 5vw, 6rem); }
@@ -161,7 +206,8 @@
 .shot-viewer { width: min(96vw, 80rem); max-width: none; max-height: 94vh; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: visible; }
 .shot-viewer::backdrop { background: color-mix(in srgb, var(--sky) 80%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
 .shot-viewer[open] { display: grid; justify-items: center; gap: .9rem; animation: dialog-in .45s var(--spring); }
-.shot-viewer figure { margin: 0; display: grid; place-items: center; }
+.shot-viewer figure { margin: 0; display: grid; place-items: center; gap: .7rem; }
+.viewer-caption { color: var(--ink-soft); font-size: .98rem; text-align: center; }
 .shot-viewer img { max-width: 100%; max-height: calc(94vh - 5rem); border-radius: var(--radius-md); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .viewer-bar { display: flex; align-items: center; gap: .75rem; }
 .viewer-bar button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface-solid); cursor: pointer; transition: transform .4s var(--spring), border-color .2s; }
@@ -220,5 +266,9 @@
   .page { padding-top: calc(var(--header-h) + 1.25rem); }
   .field-two { grid-template-columns: 1fr; }
   .dl-row .button { width: 100%; }
-  .shot { height: 15rem; }
+  /* Leave about 3rem of the next shot showing, so it's clear the row swipes */
+  .shot-track { --card-w: calc(100vw - var(--edge) - var(--gutter) - 2.5rem); gap: .75rem; -webkit-mask-image: none; mask-image: none; }
+  .shots-head .page-h { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .shots-count { min-width: 0; }
+  .shots-arrow { width: 2.35rem; height: 2.35rem; }
 }

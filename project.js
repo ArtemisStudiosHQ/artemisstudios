@@ -1,4 +1,4 @@
-import { esc, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261208g';
+import { esc, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261210s';
 
 const root = document.querySelector('#project-root');
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -200,7 +200,7 @@ function render(p, visitor) {
         ${getPanel(p, visitor)}
       </div>
     </section>
-    ${p.screenshots.length ? `<section class="page-section" aria-labelledby="shots-title"><h2 id="shots-title" class="page-h">Screenshots</h2><div class="shot-strip">${p.screenshots.map((s, i) => `<button type="button" class="shot" data-shot="${i}" aria-label="View screenshot ${i + 1} of ${p.screenshots.length}"><img src="${esc(s.url)}" alt="${esc(s.caption || `${p.name} screenshot ${i + 1}`)}" loading="${i < 3 ? 'eager' : 'lazy'}"></button>`).join('')}</div></section>` : ''}
+    ${galleryMarkup(p)}
     ${about.length || groups.length || facts.length ? `<div class="p-body page-section">
       <div>
         ${about.length ? `<section aria-labelledby="about-title"><h2 id="about-title" class="page-h">About ${esc(p.name)}</h2><div class="p-about">${about.map(t => `<p>${esc(t)}</p>`).join('')}</div></section>` : ''}
@@ -211,7 +211,8 @@ function render(p, visitor) {
     ${downloadsSection(p, visitor)}
     ${p.releaseNotes ? `<section id="whats-new" class="page-section"><div class="p-notes"><div class="p-notes-head"><h2 class="page-h">What's new</h2>${p.version ? `<span>Version ${esc(p.version)}${p.releasedOn ? `, ${esc(formatDate(p.releasedOn))}` : ''}</span>` : ''}</div>${notesMarkup(p.releaseNotes)}</div></section>` : ''}
   `;
-  setupViewer(p.screenshots);
+  setupViewer(p.screenshots.map((shot, i) => ({ url: shot.url, caption: shotCaption(shot, i, p.name) })));
+  setupGallery();
   if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView();
 }
 
@@ -221,16 +222,121 @@ function renderMissing() {
   root.innerHTML = `<section class="p-missing"><h1 class="page-title">We couldn't find that project.</h1><p>It may have moved, or it isn't public yet. Have a look at everything we're making instead.</p><a class="button button-primary" href="index.html#work">See all projects</a></section>`;
 }
 
+// ── Screenshots gallery ──
+// A caption for each screenshot: the one saved in the portal, or one made from a tidy file name such as
+// "03-new-sale.png" → "New sale". Camera-style names (IMG_1234) get no caption.
+function shotCaption(shot, i, name) {
+  if (shot.caption) return String(shot.caption);
+  const file = decodeURIComponent(String(shot.url).split('?')[0].split('/').pop() || '');
+  const words = file.replace(/\.[a-z0-9]+$/i, '').replace(/^screenshot-\d+-/i, '').replace(/^\d+[-_ ]+/, '').replace(/[-_]+/g, ' ').trim();
+  if (!/[a-z]{3}/i.test(words) || /^(img|image|screenshot|screen shot|dsc|photo|pxl)\b/i.test(words) || words.length > 60) return '';
+  const ACRONYMS = { pos: 'POS', ai: 'AI', pdf: 'PDF', csv: 'CSV', sms: 'SMS', ui: 'UI', id: 'ID', vat: 'VAT', momo: 'MoMo', otp: 'OTP', pin: 'PIN', qr: 'QR' };
+  const text = words.split(' ').map(w => ACRONYMS[w.toLowerCase()] || w).join(' ');
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+const ARROW = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+function galleryMarkup(p) {
+  const n = p.screenshots.length;
+  if (!n) return '';
+  const cards = p.screenshots.map((shot, i) => {
+    const caption = shotCaption(shot, i, p.name);
+    const alt = caption ? `${p.name}: ${caption}` : `${p.name} screenshot ${i + 1}`;
+    return `<figure class="shot-card${i === 0 ? ' is-active' : ''}" data-card="${i}">
+      <button type="button" class="shot-frame" data-shot="${i}" aria-label="Open screenshot ${i + 1} of ${n}${caption ? `: ${esc(caption)}` : ''}">
+        <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <img src="${esc(shot.url)}" alt="${esc(alt)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async"${i < 2 ? '' : ' fetchpriority="low"'}>
+      </button>
+      ${caption ? `<figcaption>${esc(caption)}</figcaption>` : ''}
+    </figure>`;
+  }).join('');
+  return `<section class="page-section shots" aria-labelledby="shots-title" data-gallery>
+    <div class="shots-head">
+      <h2 id="shots-title" class="page-h">Screenshots</h2>
+      ${n > 1 ? `<div class="shots-nav">
+        <span class="shots-count" aria-live="polite"><b data-count>1</b><span aria-hidden="true"> / </span><span class="sr-only"> of </span>${n}</span>
+        <button type="button" class="shots-arrow" data-step="-1" aria-label="Previous screenshot" disabled>${ARROW('M15 6l-6 6 6 6')}</button>
+        <button type="button" class="shots-arrow" data-step="1" aria-label="Next screenshot">${ARROW('M9 6l6 6-6 6')}</button>
+      </div>` : ''}
+    </div>
+    <div class="shot-track" data-lenis-prevent tabindex="0" role="region" aria-label="Screenshots. Scroll sideways to see more.">${cards}</div>
+    ${n > 1 ? '<div class="shots-progress" aria-hidden="true"><span data-progress></span></div>' : ''}
+  </section>`;
+}
+
+function setupGallery() {
+  const gallery = root.querySelector('[data-gallery]');
+  if (!gallery) return;
+  const track = gallery.querySelector('.shot-track');
+  const cards = [...track.querySelectorAll('.shot-card')];
+  const count = gallery.querySelector('[data-count]');
+  const progress = gallery.querySelector('[data-progress]');
+  const [prev, next] = gallery.querySelectorAll('.shots-arrow');
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  let active = 0;
+
+  // Each frame takes its picture's real shape, so phone screenshots get tall frames and desktop ones wide frames.
+  cards.forEach(card => {
+    const img = card.querySelector('img');
+    const fit = () => {
+      if (!img.naturalWidth) return;
+      card.style.setProperty('--ar', `${img.naturalWidth} / ${img.naturalHeight}`);
+      card.classList.toggle('is-tall', img.naturalHeight > img.naturalWidth);
+      card.classList.add('is-loaded');
+    };
+    if (img.complete) fit(); else img.addEventListener('load', fit, { once: true });
+  });
+
+  const setActive = i => {
+    if (i === active && count?.textContent === String(i + 1)) return;
+    active = i;
+    cards.forEach((card, j) => card.classList.toggle('is-active', j === i));
+    if (count) count.textContent = String(i + 1);
+    if (progress) progress.style.transform = `scaleX(${(i + 1) / cards.length})`;
+    if (prev) prev.disabled = i === 0;
+    if (next) next.disabled = i === cards.length - 1;
+  };
+  setActive(0);
+
+  // The screenshot closest to the track's starting edge is the current one.
+  let frame = 0;
+  const measure = () => {
+    frame = 0;
+    const start = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+    let best = 0, bestDistance = Infinity;
+    cards.forEach((card, i) => {
+      const distance = Math.abs(card.getBoundingClientRect().left - start);
+      if (distance < bestDistance) { bestDistance = distance; best = i; }
+    });
+    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = cards.length - 1;
+    setActive(best);
+  };
+  track.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(measure); }, { passive: true });
+
+  const go = i => {
+    const target = cards[Math.max(0, Math.min(cards.length - 1, i))];
+    const padding = parseFloat(getComputedStyle(track).scrollPaddingLeft || 0);
+    track.scrollTo({ left: target.offsetLeft - track.offsetLeft - padding, behavior: smooth });
+  };
+  gallery.querySelectorAll('.shots-arrow').forEach(button => button.addEventListener('click', () => go(active + Number(button.dataset.step))));
+  track.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(active + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(active - 1); }
+  });
+}
+
 // ── Screenshot viewer ──
 const viewer = document.querySelector('#shot-viewer');
 const viewerImage = document.querySelector('#viewer-image');
 const viewerCount = document.querySelector('#viewer-count');
+const viewerCaption = document.querySelector('#viewer-caption');
 let shots = [], shotIndex = 0;
 const showShot = i => {
   shotIndex = (i + shots.length) % shots.length;
   viewerImage.src = shots[shotIndex].url;
   viewerImage.alt = shots[shotIndex].caption || `Screenshot ${shotIndex + 1}`;
   viewerCount.textContent = `${shotIndex + 1} of ${shots.length}`;
+  if (viewerCaption) { viewerCaption.textContent = shots[shotIndex].caption || ''; viewerCaption.hidden = !shots[shotIndex].caption; }
   viewer.querySelectorAll('[data-viewer="prev"], [data-viewer="next"]').forEach(b => { b.hidden = shots.length < 2; });
 };
 function setupViewer(list) {

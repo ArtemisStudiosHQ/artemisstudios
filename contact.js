@@ -1,4 +1,4 @@
-import { esc, getClient, loadLocal, loadOnline } from './catalog.js?v=20261208g';
+import { esc, getClient, loadLocal, loadOnline } from './catalog.js?v=20261210s';
 
 const form = document.querySelector('#contact-form');
 const panel = document.querySelector('#contact-panel');
