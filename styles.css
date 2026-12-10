@@ -5,24 +5,24 @@
 
 :root {
   /* Night sky — the site is dark only */
-  --sky: #120f33;
-  --sky-2: #1a1645;
-  --ink: #efebff;
-  --ink-soft: #d6d0f5;
-  --muted: #a7a1cf;
-  --violet: #a08cff;
-  --violet-ink: #c6b9ff;
+  --sky: #170b26;
+  --sky-2: #201034;
+  --ink: #f6ebff;
+  --ink-soft: #e4d0f5;
+  --muted: #b8a1cf;
+  --violet: #ca8cff;
+  --violet-ink: #e0b9ff;
   --rose: #f08bd0;
   --gold: #ffc98b;
   --teal: #84dbe3;
-  --line: rgba(205, 195, 255, .15);
-  --line-strong: rgba(205, 195, 255, .3);
-  --surface: rgba(32, 27, 84, .5);
-  --surface-solid: #1d1850;
-  --surface-hover: rgba(44, 37, 108, .62);
-  --on-accent: #140f3a;
+  --line: rgba(227, 195, 255, .15);
+  --line-strong: rgba(227, 195, 255, .3);
+  --surface: rgba(39, 21, 63, .5);
+  --surface-solid: #25123c;
+  --surface-hover: rgba(53, 28, 80, .62);
+  --on-accent: #1a0b2c;
   --shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 60px -28px rgba(0, 0, 0, .7);
-  --halo: rgba(160, 140, 255, .22);
+  --halo: rgba(202, 140, 255, .22);
 
   --font: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
   --display: "Mona Sans", "Helvetica Neue", Arial, sans-serif;
@@ -40,7 +40,7 @@
   --paper: var(--sky);
   --purple: var(--violet);
   --purple-deep: var(--violet-ink);
-  --white: #fff;
+  --white: #ffffff;
 
   color-scheme: dark;
 }
@@ -221,7 +221,7 @@ main, .site-footer { position: relative; z-index: 1; }
   width: auto;
   max-width: none;
   pointer-events: none;
-  filter: drop-shadow(0 30px 60px rgba(10, 6, 40, .45));
+  filter: drop-shadow(0 30px 60px rgba(17, 5, 30, .45));
   transform: translate3d(calc(var(--fx, 0) * 1px), calc(var(--fy, 0) * 1px), 0);
 }
 .hero-foot {
@@ -419,12 +419,12 @@ main, .site-footer { position: relative; z-index: 1; }
   width: clamp(6.5rem, 26%, 11rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--hue) 55%, white), var(--hue) 45%, color-mix(in srgb, var(--hue) 40%, #0c0930) 100%);
+  background: radial-gradient(circle at 34% 30%, color-mix(in srgb, var(--hue) 55%, white), var(--hue) 45%, color-mix(in srgb, var(--hue) 40%, #140724) 100%);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--hue) 50%, transparent), 0 0 4rem color-mix(in srgb, var(--hue) 45%, transparent);
   transition: transform .8s var(--spring);
 }
-.planet-icon { width: 62%; height: 62%; border-radius: 22%; object-fit: cover; box-shadow: 0 10px 30px rgba(10, 6, 40, .45); }
-.planet-glyph { color: #fff; font-family: var(--display); font-size: 2.6rem; font-weight: 800; font-variation-settings: "wdth" 120; }
+.planet-icon { width: 62%; height: 62%; border-radius: 22%; object-fit: cover; box-shadow: 0 10px 30px rgba(17, 5, 30, .45); }
+.planet-glyph { color: #ffffff; font-family: var(--display); font-size: 2.6rem; font-weight: 800; font-variation-settings: "wdth" 120; }
 .planet-orbit {
   position: absolute;
   z-index: 1;
@@ -517,8 +517,8 @@ main, .site-footer { position: relative; z-index: 1; }
   box-shadow: 0 -1px 0 var(--line-strong), 0 -2.5rem 6rem -1rem var(--halo);
 }
 .closing-section::after {
-  background: radial-gradient(closest-side, #1c1748 96%, transparent 100%);
-  box-shadow: 0 -1px 0 rgba(214, 200, 255, .55), 0 -3rem 7rem -1rem rgba(160, 140, 255, .32), 0 -.5rem 2rem rgba(255, 201, 139, .15);
+  background: radial-gradient(closest-side, #221136 96%, transparent 100%);
+  box-shadow: 0 -1px 0 rgba(234, 200, 255, .55), 0 -3rem 7rem -1rem rgba(202, 140, 255, .32), 0 -.5rem 2rem rgba(255, 201, 139, .15);
 }
 
 /* ── Footer (sits on the planet) ── */
@@ -533,7 +533,7 @@ main, .site-footer { position: relative; z-index: 1; }
   color: var(--muted);
   font-size: .9rem;
 }
-.site-footer { background: #1c1748; }
+.site-footer { background: #221136; }
 .footer-brand { color: var(--ink); }
 .footer-line { font-family: var(--note); font-style: italic; font-size: 1rem; }
 .footer-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-left: auto; }
@@ -550,7 +550,7 @@ main, .site-footer { position: relative; z-index: 1; }
   border-radius: var(--radius-lg);
   background: var(--surface-solid);
   color: var(--ink);
-  box-shadow: 0 40px 120px -30px rgba(5, 3, 30, .7);
+  box-shadow: 0 40px 120px -30px rgba(11, 2, 22, .7);
   overflow: auto;
 }
 .project-dialog::backdrop { background: color-mix(in srgb, var(--sky) 55%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }

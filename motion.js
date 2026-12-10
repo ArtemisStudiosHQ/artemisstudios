@@ -62,19 +62,19 @@ const gauss = rand => {
 
 const palettes = {
   dark: {
-    stars: ['#fbf9ff', '#d3c7ff', '#ffc4ea', '#ffe1ad', '#c9bbff'],
+    stars: ['#fdf9ff', '#e8c7ff', '#ffc4ea', '#ffe1ad', '#e2bbff'],
     glow: [[255, 214, 170, 0.26], [165, 139, 255, 0.34], [255, 150, 220, 0.14]],
-    dust: 'rgba(36, 24, 116, 0.42)',
-    grid: 'rgba(190, 178, 255, 0.05)',
+    dust: 'rgba(52, 18, 86, 0.42)',
+    grid: 'rgba(218, 178, 255, 0.05)',
     ring: 'rgba(214, 204, 255, ',
     blend: 'lighter',
     starAlpha: 1,
   },
   light: {
-    stars: ['#271f6b', '#5440d0', '#ad3a82', '#8f5d17', '#2d4aa0'],
+    stars: ['#311750', '#8940d0', '#ad3a82', '#8f5d17', '#2d4aa0'],
     glow: [[96, 72, 220, 0.12], [196, 70, 150, 0.08], [190, 128, 40, 0.09]],
     dust: 'rgba(236, 238, 250, 0.7)',
-    grid: 'rgba(40, 32, 110, 0.07)',
+    grid: 'rgba(52, 24, 83, 0.07)',
     ring: 'rgba(60, 46, 170, ',
     blend: 'source-over',
     starAlpha: 0.82,
@@ -200,7 +200,7 @@ function buildGlow() {
     const r = s * (0.18 + rand() * 0.3);
     g.save(); g.translate(w / 2 + u, h / 2 + lane); g.scale(2.6, 0.7);
     const grad = g.createRadialGradient(0, 0, 0, 0, 0, r);
-    grad.addColorStop(0, theme === 'dark' ? 'rgba(32, 20, 104, 0.2)' : 'rgba(0,0,0,0.16)');
+    grad.addColorStop(0, theme === 'dark' ? 'rgba(47, 15, 78, 0.2)' : 'rgba(0,0,0,0.16)');
     grad.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = grad; g.fillRect(-r, -r, r * 2, r * 2);
     g.restore();
