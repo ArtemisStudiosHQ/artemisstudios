@@ -32,6 +32,7 @@
 html { background: var(--sky); }
 body {
   background:
+    linear-gradient(180deg, #24196d 0, rgba(36, 25, 109, 0) 9rem),
     radial-gradient(80rem 46rem at 88% -14rem, rgba(150, 126, 255, .47), transparent 62%),
     radial-gradient(60rem 40rem at -12% 38%, rgba(120, 96, 240, .26), transparent 62%),
     radial-gradient(70rem 50rem at 100% 70%, rgba(150, 126, 255, .19), transparent 60%),
@@ -561,8 +562,13 @@ main, .site-footer, .platform-strip { position: relative; z-index: 1; }
    The sky is sized by motion.js to the tallest the screen gets, so it never stops short when the
    address bar or toolbar shrinks while scrolling. The header and footer keep clear of the notch and
    home bar. The stars are dimmed with the rest of the colours. */
-.sky { height: var(--sky-h, 100lvh); opacity: .85; }
+.sky { top: -160px; bottom: auto; height: var(--sky-h, calc(100lvh + 320px)); opacity: .85;
+  /* Fade the stars in below the top edge so the page meets the strip behind the clock without a line. */
+  -webkit-mask-image: linear-gradient(180deg, transparent 150px, #000 300px);
+  mask-image: linear-gradient(180deg, transparent 150px, #000 300px); }
 .site-header { padding-top: calc(1rem + env(safe-area-inset-top, 0px)); padding-left: max(var(--gutter), env(safe-area-inset-left, 0px)); padding-right: max(var(--gutter), env(safe-area-inset-right, 0px)); }
 .site-footer { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom, 0px)); }
-/* Pulling past the top or bottom shows the page's own colour there, not a band. */
-html { background: linear-gradient(180deg, var(--sky) 0 50%, var(--planet) 50% 100%); }
+/* Phone browsers colour the strips around the clock and the toolbar from the page's solid
+   background colour. Without one they turn black, so html and body both keep a solid sky colour. */
+html { background-color: var(--sky); background-image: none; }
+body { background-color: var(--sky); }

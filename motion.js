@@ -82,6 +82,8 @@ const palettes = {
 };
 
 let W = 0, H = 0, dpr = 1;
+// Extra sky above and below the screen, so it also fills the strips behind the phone's clock and toolbar.
+const BLEED = 160;
 let bandStars = [], fieldStars = [], glowImage = null, band = null;
 let theme = root.dataset.theme === 'light' ? 'light' : 'dark';
 let introStart = performance.now();
@@ -105,11 +107,12 @@ function buildSky() {
   if (!ctx) return;
   // A tab that loads hidden or at zero size reports 0 here; use a typical size until
   // the real one arrives (the resize handler rebuilds), so the maths never hits 0/0.
-  W = root.clientWidth || window.innerWidth || 1280; H = tallestViewport() || root.clientHeight || 800;
+  W = root.clientWidth || window.innerWidth || 1280; H = (tallestViewport() || root.clientHeight || 800) + BLEED * 2;
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
   root.style.setProperty('--sky-h', `${H}px`);
+  canvas.style.top = `${-BLEED}px`;
 
   const rand = rng(20261119);
   const portrait = H > W * 1.15;
@@ -342,7 +345,7 @@ if (canvas && ctx) {
     resizeTimer = setTimeout(() => {
       // Mobile browsers resize when the address bar hides; only rebuild when the width changes or height jumps a lot.
       // The sky is already as tall as the screen can get, so the bars sliding in and out never uncover an edge.
-      if (root.clientWidth !== lastW || W !== root.clientWidth || tallestViewport() > H + 1) { lastW = root.clientWidth; buildSky(); requestDraw(); }
+      if (root.clientWidth !== lastW || W !== root.clientWidth || tallestViewport() > H - BLEED * 2 + 1) { lastW = root.clientWidth; buildSky(); requestDraw(); }
     }, 120);
   });
   new MutationObserver(() => {
@@ -361,7 +364,7 @@ if (canvas && ctx) {
     const rect = hero.getBoundingClientRect();
     const inside = clientY >= rect.top && clientY <= rect.bottom && rect.bottom > 0;
     pointer.x = clientX; pointer.y = clientY;
-    pointer.nx = clientX / W * 2 - 1; pointer.ny = clientY / H * 2 - 1;
+    pointer.nx = clientX / W * 2 - 1; pointer.ny = (clientY + BLEED) / H * 2 - 1;
     pointer.active = inside && motionOk;
     hero.classList.toggle('is-lensing', pointer.active);
   };
