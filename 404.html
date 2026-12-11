@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aeOCvTM9pE+G8qNCB6JTnOw+ynb8kLzooeJzy+T+wYk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aeOCvTM9pE+G8qNCB6JTnOw+ynb8kLzooeJzy+T+wYk=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#311252">
   <title>Page not found · Artemis Studios</title>
@@ -33,5 +33,6 @@
     if (/\.github\.io$/.test(location.hostname) && parts.length) document.getElementById('home').href = '/' + parts[0] + '/';
     else document.getElementById('home').href = '/';
   </script>
+<!-- Cloudflare Web Analytics (visitor counts, no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f4acd9effd7846359f0004b68f6de094"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
