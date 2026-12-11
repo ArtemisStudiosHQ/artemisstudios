@@ -1,4 +1,4 @@
-import { esc, richText, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261211i';
+import { esc, richText, videoCard, wireVideos, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261211w';
 
 // One guide: /guide.html?p=<project id>&g=<guide slug>. Guides are written in the Studio Portal.
 const params = new URLSearchParams(location.search);
@@ -34,6 +34,7 @@ function render(project, guide) {
           <div class="g-body">
             ${st.title ? `<h2 class="g-step-title"><span class="sr-only">Step ${i + 1}: </span>${esc(st.title)}</h2>` : `<h2 class="sr-only">Step ${i + 1}</h2>`}
             ${st.text ? `<div class="rich">${richText(st.text)}</div>` : ''}
+            ${st.video_url ? videoCard(st.video_url, st.title || guide.title) : ''}
             ${st.image_url ? `<button type="button" class="shot-frame g-shot" data-image="${esc(st.image_url)}" aria-label="Open this picture full size">
               <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
               <img src="${esc(st.image_url)}" alt="${esc(st.image_alt || st.title || `Step ${i + 1}`)}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async">
@@ -47,6 +48,7 @@ function render(project, guide) {
       ${next ? `<a class="g-pager-link is-next" href="${guideHref(project, next)}"><small>Next guide${ARROW_RIGHT}</small><b>${esc(next.title)}</b></a>` : `<a class="g-pager-link is-next" href="${projectHref(project)}#help"><small>Done${ARROW_RIGHT}</small><b>All help for ${esc(project.name)}</b></a>`}
     </nav>`;
 
+  wireVideos(root);
   // Pictures fade in once loaded and open full size when tapped.
   root.querySelectorAll('.g-shot img').forEach(img => {
     const shown = () => img.closest('.g-shot').classList.add('is-loaded');

@@ -215,6 +215,26 @@
 .viewer-bar svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .viewer-count { min-width: 4.5rem; color: var(--muted); font-size: .9rem; text-align: center; }
 
+/* ── Demo video and video tutorials ── */
+.demo .page-h { margin-bottom: clamp(1.1rem, 2.5vh, 1.6rem); }
+.demo-frame { max-width: 60rem; cursor: default; }
+.demo-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: rgba(20, 12, 60, .6); }
+.video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(1.1rem, 2.5vh, 1.6rem); }
+.video-item { margin: 0; }
+.video-item figcaption { margin-top: .6rem; color: var(--ink-soft); font-size: .95rem; line-height: 1.35; }
+.yt { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(214, 190, 255, .26); border-radius: var(--radius-md); background: rgba(20, 12, 60, .6); box-shadow: 0 24px 50px -30px rgba(12, 4, 40, .9); }
+.yt iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.yt-play { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
+.yt-play img { width: 100%; height: 100%; object-fit: cover; opacity: .88; transition: opacity .3s, transform .6s var(--spring); }
+.yt-play:hover img { opacity: 1; transform: scale(1.02); }
+.yt-play:focus-visible { outline: 2px solid var(--violet); outline-offset: -4px; }
+.yt-icon { position: absolute; top: 50%; left: 50%; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--pearl); box-shadow: 0 14px 34px -10px rgba(10, 4, 40, .8); transform: translate(-50%, -50%); transition: transform .4s var(--spring); }
+.yt-play:hover .yt-icon { transform: translate(-50%, -50%) scale(1.08); }
+.yt-icon svg { width: 1.6rem; height: 1.6rem; margin-left: .2rem; fill: var(--on-accent); }
+.g-body .yt-wrap { max-width: 40rem; }
+.yt-link { display: inline-block; margin-top: .45rem; color: var(--muted); font-size: .85rem; text-underline-offset: 3px; }
+.yt-link:hover { color: var(--ink); }
+
 /* ── Help: guide cards and questions (project pages and the Help page) ── */
 .help .page-h { margin-bottom: clamp(1.1rem, 2.5vh, 1.6rem); }
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: clamp(.8rem, 1.6vw, 1.25rem); }

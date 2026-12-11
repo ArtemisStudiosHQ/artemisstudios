@@ -1,4 +1,4 @@
-import { esc, categoryKey, categoryName, phaseInfo, phaseMarkup, projectArt, loadLocal, loadOnline, projectHref } from './catalog.js?v=20261211i';
+import { esc, categoryKey, categoryName, phaseInfo, phaseMarkup, projectArt, loadLocal, loadOnline, projectHref } from './catalog.js?v=20261211w';
 
 const grid = document.querySelector('#project-grid');
 const count = document.querySelector('#project-count');

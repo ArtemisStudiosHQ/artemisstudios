@@ -1,4 +1,4 @@
-import { esc, categoryName, faqMarkup, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211i';
+import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211w';
 
 const root = document.querySelector('#project-root');
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -199,7 +199,9 @@ function render(p, visitor) {
         ${getPanel(p, visitor)}
       </div>
     </section>
+    ${demoMarkup(p)}
     ${galleryMarkup(p)}
+    ${videosMarkup(p)}
     ${helpMarkup(p)}
     ${about.length || groups.length || facts.length ? `<div class="p-body page-section">
       <div>
@@ -213,6 +215,8 @@ function render(p, visitor) {
   `;
   setupViewer(p.screenshots.map((shot, i) => ({ url: shot.url, caption: shotCaption(shot, i, p.name) })));
   setupGallery();
+  setupDemo();
+  wireVideos(root);
   if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView();
 }
 
@@ -220,6 +224,37 @@ function renderMissing() {
   document.title = 'Project not found — Artemis Studios';
   root.className = '';
   root.innerHTML = `<section class="p-missing"><h1 class="page-title">We couldn't find that project.</h1><p>It may have moved, or it isn't public yet. Have a look at everything we're making instead.</p><a class="button button-primary" href="index.html#work">See all projects</a></section>`;
+}
+
+// ── Demo video: a short silent clip of the app, playing by itself ──
+const quietMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function demoMarkup(p) {
+  if (!p.demoVideo) return '';
+  const poster = p.screenshots[0]?.url || '';
+  const still = quietMotion();
+  return `<section class="page-section demo" aria-labelledby="demo-title">
+    <h2 id="demo-title" class="page-h">See it in action</h2>
+    <div class="shot-frame demo-frame">
+      <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i></span>
+      <video class="demo-video" src="${esc(p.demoVideo)}"${poster ? ` poster="${esc(poster)}"` : ''} muted loop playsinline preload="metadata"${still ? ' controls' : ' autoplay'} aria-label="A short demo of ${esc(p.name)}, without sound"></video>
+    </div>
+  </section>`;
+}
+// Plays only while on screen (saves battery and data), and never by itself for people who asked for less motion.
+function setupDemo() {
+  const video = root.querySelector('.demo-video');
+  if (!video || quietMotion()) return;
+  video.play().catch(() => { video.controls = true; });
+  new IntersectionObserver(([entry]) => { if (entry.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: .25 }).observe(video);
+}
+
+// ── Video tutorials (YouTube) ──
+function videosMarkup(p) {
+  if (!p.videos.length) return '';
+  return `<section class="page-section videos" aria-labelledby="videos-title">
+    <h2 id="videos-title" class="page-h">Video tutorials</h2>
+    <div class="video-grid">${p.videos.map(v => `<figure class="video-item">${videoCard(v.url, v.title)}${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ''}</figure>`).join('')}</div>
+  </section>`;
 }
 
 // ── Help: guides and questions ──

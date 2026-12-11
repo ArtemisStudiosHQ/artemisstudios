@@ -92,8 +92,10 @@ export const normalize = row => {
     requirements: list(row.requirements), releaseNotes: row.release_notes || row.releaseNotes || '',
     // Only guides switched on in the Studio Portal, and only questions with an answer, reach visitors.
     guides: list(row.guides).filter(g => g && g.published !== false && g.slug && g.title && list(g.steps).length)
-      .map(g => ({ ...g, steps: list(g.steps).filter(st => st && (st.title || st.text || st.image_url)) })),
+      .map(g => ({ ...g, steps: list(g.steps).filter(st => st && (st.title || st.text || st.image_url || st.video_url)) })),
     faqs: list(row.faqs).filter(f => f && f.question && f.answer),
+    demoVideo: row.demo_video && /^https:\/\//.test(row.demo_video.url || '') ? row.demo_video.url : '',
+    videos: list(row.videos).filter(v => v && youtubeId(v.url)),
     createdAt: row.created_at || '',
   };
 };
@@ -103,6 +105,46 @@ export const normalize = row => {
 export const CATEGORY_NAMES = { business: 'Business tools', web: 'Web & digital', experiments: 'Experiments' };
 export const categoryName = c => CATEGORY_NAMES[c] || String(c || '').trim();
 export const categoryKey = c => categoryName(c).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+// ── Videos ──
+// The YouTube video id from any normal YouTube address (watch, youtu.be, shorts, embed), or ''.
+export function youtubeId(url) {
+  try {
+    const u = new URL(String(url || '').trim());
+    const host = u.hostname.replace(/^www\.|^m\./, '');
+    let id = '';
+    if (host === 'youtu.be') id = u.pathname.slice(1);
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/) || [])[1] || '';
+    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : '';
+  } catch { return ''; }
+}
+
+// A YouTube video that costs nothing until someone presses play: a thumbnail and a play button.
+// Pressing play swaps in YouTube's privacy-enhanced player (youtube-nocookie.com).
+export function videoCard(url, title = '') {
+  const id = youtubeId(url);
+  if (!id) return '';
+  const label = title ? `Play video: ${title}` : 'Play video';
+  // The "Watch on YouTube" link stays under the player, in case YouTube won't play it inside the page.
+  return `<div class="yt-wrap"><div class="yt" data-yt="${id}" data-title="${esc(title)}">
+    <button type="button" class="yt-play" aria-label="${esc(label)}">
+      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+      <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
+    </button>
+  </div><a class="yt-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a></div>`;
+}
+export function wireVideos(scope = document) {
+  scope.querySelectorAll('.yt').forEach(box => box.querySelector('.yt-play')?.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
+    frame.title = box.dataset.title || 'YouTube video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    box.replaceChildren(frame);
+    box.classList.add('is-playing');
+  }, { once: true }));
+}
 
 export const GUIDE_KINDS = { install: 'Installation', setup: 'Setup', howto: 'How-to' };
 export const guideHref = (project, guide) => `guide.html?p=${encodeURIComponent(project.id)}&g=${encodeURIComponent(guide.slug)}`;
