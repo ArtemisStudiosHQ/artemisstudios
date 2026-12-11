@@ -14,7 +14,7 @@
   <!-- Opening: the big name writes itself out of its A on every load (intro.js). Decided before first paint. -->
   <script>try{var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){r.classList.add('word-intro');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);setTimeout(function(){if(!window.__artemisIntroDone){window.__artemisIntroDone=true;r.classList.remove('word-intro');r.classList.add('word-written');dispatchEvent(new Event('artemis:intro-end'))}},5000)}}catch(e){}</script>
   <link rel="stylesheet" href="styles.css?v=20261211d">
-  <link rel="stylesheet" href="blend.css?v=20261211e">
+  <link rel="stylesheet" href="blend.css?v=20261211s">
   <script type="module" src="app.js?v=20261211w"></script>
   <script type="module" src="motion.js?v=20261211d"></script>
   <script type="module" src="scroll.js?v=20261210s"></script>
@@ -391,5 +391,6 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
+<script type="module" src="site-details.js?v=20261211s"></script>
 </body>
 </html>
