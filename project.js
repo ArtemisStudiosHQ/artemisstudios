@@ -1,8 +1,7 @@
-import { esc, faqMarkup, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211g';
+import { esc, categoryName, faqMarkup, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211i';
 
 const root = document.querySelector('#project-root');
 const id = new URLSearchParams(location.search).get('id') || '';
-const CATEGORIES = { business: 'Business tools', web: 'Web & digital', experiments: 'Experiments' };
 
 // ── Icons (simple line drawings, one per kind of system) ──
 const ICONS = {
@@ -182,7 +181,7 @@ function render(p, visitor) {
     p.version && ['Version', esc(p.version)],
     p.releasedOn && ['Released', esc(formatDate(p.releasedOn))],
     ['Stage', `${esc(phaseInfo[phase].name)}, ${esc(phaseInfo[phase].label.toLowerCase())}`],
-    CATEGORIES[p.category] && ['Collection', esc(CATEGORIES[p.category])],
+    categoryName(p.category) && ['Collection', esc(categoryName(p.category))],
     p.platforms.length && ['Works on', `<div class="chip-row">${p.platforms.map(x => `<span>${esc(x)}</span>`).join('')}</div>`],
     p.requirements.length && ['Requirements', `<ul class="fact-list">${p.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`],
   ].filter(Boolean);

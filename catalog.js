@@ -98,6 +98,12 @@ export const normalize = row => {
   };
 };
 
+// Collections. The first three were the original fixed ones and are stored as short keys; any collection
+// typed in the Studio Portal is stored as its name. The filter buttons on Our Work come from these.
+export const CATEGORY_NAMES = { business: 'Business tools', web: 'Web & digital', experiments: 'Experiments' };
+export const categoryName = c => CATEGORY_NAMES[c] || String(c || '').trim();
+export const categoryKey = c => categoryName(c).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const GUIDE_KINDS = { install: 'Installation', setup: 'Setup', howto: 'How-to' };
 export const guideHref = (project, guide) => `guide.html?p=${encodeURIComponent(project.id)}&g=${encodeURIComponent(guide.slug)}`;
 

@@ -1,4 +1,4 @@
-import { esc, faqMarkup, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261211g';
+import { esc, faqMarkup, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261211i';
 
 // Every app's guides and questions in one place, with a search box. All of it comes from the Studio Portal.
 const root = document.querySelector('#help-root');
