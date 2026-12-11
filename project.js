@@ -244,7 +244,9 @@ function demoMarkup(p) {
 function setupDemo() {
   const video = root.querySelector('.demo-video');
   if (!video || quietMotion()) return;
-  video.play().catch(() => { video.controls = true; });
+  // Show the player's controls only if the browser really refuses to autoplay, not when a play is just
+  // interrupted by the pause below (that happens whenever the video starts off screen).
+  video.play().catch(error => { if (error?.name === 'NotAllowedError') video.controls = true; });
   new IntersectionObserver(([entry]) => { if (entry.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: .25 }).observe(video);
 }
 
