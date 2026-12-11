@@ -1,4 +1,4 @@
-import { esc, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261210s';
+import { esc, faqMarkup, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211g';
 
 const root = document.querySelector('#project-root');
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -201,6 +201,7 @@ function render(p, visitor) {
       </div>
     </section>
     ${galleryMarkup(p)}
+    ${helpMarkup(p)}
     ${about.length || groups.length || facts.length ? `<div class="p-body page-section">
       <div>
         ${about.length ? `<section aria-labelledby="about-title"><h2 id="about-title" class="page-h">About ${esc(p.name)}</h2><div class="p-about">${about.map(t => `<p>${esc(t)}</p>`).join('')}</div></section>` : ''}
@@ -220,6 +221,22 @@ function renderMissing() {
   document.title = 'Project not found — Artemis Studios';
   root.className = '';
   root.innerHTML = `<section class="p-missing"><h1 class="page-title">We couldn't find that project.</h1><p>It may have moved, or it isn't public yet. Have a look at everything we're making instead.</p><a class="button button-primary" href="index.html#work">See all projects</a></section>`;
+}
+
+// ── Help: guides and questions ──
+function helpMarkup(p) {
+  if (!p.guides.length && !p.faqs.length) return '';
+  const cards = p.guides.map(g => `<a class="guide-card" href="${guideHref(p, g)}">
+      <span class="guide-kind">${esc(GUIDE_KINDS[g.kind] || 'Guide')}</span>
+      <b>${esc(g.title)}</b>
+      ${g.summary ? `<span class="guide-summary">${esc(g.summary)}</span>` : ''}
+      <span class="guide-meta">${g.steps.length} step${g.steps.length === 1 ? '' : 's'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+    </a>`).join('');
+  return `<section id="help" class="page-section help" aria-labelledby="help-title">
+    <h2 id="help-title" class="page-h">Help with ${esc(p.name)}</h2>
+    ${p.guides.length ? `<div class="guide-grid">${cards}</div>` : ''}
+    ${p.faqs.length ? `<div class="faq-block"><h3 class="faq-heading">Questions people ask</h3>${faqMarkup(p.faqs, 4)}</div>` : ''}
+  </section>`;
 }
 
 // ── Screenshots gallery ──

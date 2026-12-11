@@ -4,7 +4,7 @@
 //   slides in from the side as it arrives. Tied to the scroll position, so it plays backwards too.
 // - The process moons are drawn at their phase.
 // - The app window's clock shows the visitor's time.
-import { esc, loadLocal, loadOnline, projectHref } from './catalog.js?v=20261210s';
+import { esc, loadLocal, loadOnline, projectHref } from './catalog.js?v=20261211g';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

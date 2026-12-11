@@ -90,9 +90,30 @@ export const normalize = row => {
     stores: row.store_links || row.stores || {},
     version: row.version || '', releasedOn: row.released_on || row.releasedOn || '',
     requirements: list(row.requirements), releaseNotes: row.release_notes || row.releaseNotes || '',
+    // Only guides switched on in the Studio Portal, and only questions with an answer, reach visitors.
+    guides: list(row.guides).filter(g => g && g.published !== false && g.slug && g.title && list(g.steps).length)
+      .map(g => ({ ...g, steps: list(g.steps).filter(st => st && (st.title || st.text || st.image_url)) })),
+    faqs: list(row.faqs).filter(f => f && f.question && f.answer),
     createdAt: row.created_at || '',
   };
 };
+
+export const GUIDE_KINDS = { install: 'Installation', setup: 'Setup', howto: 'How-to' };
+export const guideHref = (project, guide) => `guide.html?p=${encodeURIComponent(project.id)}&g=${encodeURIComponent(guide.slug)}`;
+
+// Turns text typed in the Studio Portal into safe HTML: a blank line starts a new paragraph, lines starting
+// with "-" become a bullet list, lines starting with "1." a numbered list, and web addresses become links.
+// Everything is escaped first, so nothing typed can run as code on the page.
+const linkify = html => html.replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)'"]/g, url => `<a href="${url}" target="_blank" rel="noopener">${url.replace(/^https?:\/\//, '')}</a>`);
+export function richText(text) {
+  const blocks = String(text || '').replace(/\r/g, '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+  return blocks.map(block => {
+    const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+    if (lines.every(l => /^[-•*]\s+/.test(l))) return `<ul>${lines.map(l => `<li>${linkify(esc(l.replace(/^[-•*]\s+/, '')))}</li>`).join('')}</ul>`;
+    if (lines.every(l => /^\d+[.)]\s+/.test(l))) return `<ol>${lines.map(l => `<li>${linkify(esc(l.replace(/^\d+[.)]\s+/, '')))}</li>`).join('')}</ol>`;
+    return `<p>${lines.map(l => linkify(esc(l))).join('<br>')}</p>`;
+  }).join('');
+}
 
 let supabasePromise;
 export const getClient = () => {
@@ -127,3 +148,16 @@ export const loadOnline = async () => {
 };
 
 export const projectHref = project => `project.html?id=${encodeURIComponent(project.id)}`;
+
+// Questions and answers, grouped by topic. Used on project pages and the Help page.
+export function faqMarkup(faqs, headingLevel = 3) {
+  const groups = [];
+  for (const f of faqs) {
+    const topic = String(f.topic || '').trim();
+    let g = groups.find(x => x.topic.toLowerCase() === topic.toLowerCase());
+    if (!g) groups.push(g = { topic, items: [] });
+    g.items.push(f);
+  }
+  const titled = groups.some(g => g.topic);
+  return groups.map(g => `<div class="faq-group">${titled ? `<h${headingLevel} class="faq-topic">${esc(g.topic || 'More questions')}</h${headingLevel}>` : ''}${g.items.map(f => `<details class="faq"><summary>${esc(f.question)}<span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-answer rich">${richText(f.answer)}</div></details>`).join('')}</div>`).join('');
+}
