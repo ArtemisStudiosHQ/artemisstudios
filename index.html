@@ -21,6 +21,12 @@
   <script type="module" src="scroll.js?v=20261210s"></script>
   <script type="module" src="home.js?v=20261211w"></script>
   <script type="module" src="intro.js?v=20261208o"></script>
+  <style>
+    /* "Have an idea? Let's build it." box under What We Build. */
+    .services-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; flex-wrap: wrap; margin-top: clamp(1.5rem, 3vw, 2.25rem); padding: clamp(1.25rem, 2.5vw, 1.9rem); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .services-cta h3 { margin: 0 0 .35rem; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); }
+    .services-cta p { margin: 0; max-width: 38rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -37,9 +43,9 @@
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#studio">Studio</a>
-        <a class="button button-primary nav-cta" href="contact.html">Start a Project</a>
+        <a class="button button-primary nav-cta" href="contact.html?topic=project">Start a Project</a>
       </nav>
-      <a class="button button-primary header-cta" href="contact.html">Start a Project</a>
+      <a class="button button-primary header-cta" href="contact.html?topic=project">Start a Project</a>
       <span class="scroll-moon" aria-hidden="true" title="How far down the page you are">
         <svg viewBox="0 0 24 24"><circle class="moon-disc" cx="12" cy="12" r="8.5"/><path class="moon-lit" d=""/></svg>
       </span>
@@ -60,10 +66,10 @@
             <svg class="moon-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse class="moon-shadow" cx="5.5" cy="12" rx="2.7" ry="8.5"/></svg>
             Artemis POS 4.1 is in beta
           </a>
-          <p class="hero-lede">An independent software studio. We design and build point of sale, business tools, apps and websites that work offline, on every device, with nothing locked behind a subscription.</p>
+          <p class="hero-lede">An independent software studio. We make our own products, and we build for businesses like yours: point of sale, business tools, apps and websites that work offline, on every device, with nothing locked behind a subscription.</p>
         </div>
         <div class="hero-actions">
-          <a class="button button-primary" href="contact.html">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="button button-primary" href="contact.html?topic=project">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="button button-quiet" href="#work">See Our Work</a>
         </div>
       </div>
@@ -280,6 +286,13 @@
           <span class="service-eg">For example: the Artemis payment gateway</span>
         </article>
       </div>
+      <div class="services-cta">
+        <div>
+          <h3>Have an idea? Let's build it.</h3>
+          <p>From a small website to a full business system, bring us your idea. We'll talk it through with you, then plan, build and support it.</p>
+        </div>
+        <a class="button button-primary" href="contact.html?topic=project">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </section>
 
     <!-- Process -->
@@ -358,7 +371,7 @@
       <h2>Have a Project in Mind?</h2>
       <p>Tell us what's slowing your business down, or what you'd like built. We read every message ourselves and reply by email.</p>
       <div class="hero-actions">
-        <a href="contact.html" class="button button-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="contact.html?topic=project" class="button button-primary">Start a Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
   </main>

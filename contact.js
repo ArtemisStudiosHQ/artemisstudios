@@ -18,6 +18,26 @@ const say = (message, kind = '') => { status.textContent = message; status.class
 const topic = params.get('topic');
 if (topic && [...form.elements.topic.options].some(o => o.value === topic)) form.elements.topic.value = topic;
 
+// Project mode: "Start a Project" buttons open this page with ?topic=project, and the form asks about the project.
+const PROJECT_PREFIX_ROOM = 300;  // space kept for the project details added in front of the message
+const title = document.querySelector('#contact-title');
+const intro = document.querySelector('#contact-intro');
+const normalText = { title: title.textContent, intro: intro.textContent, page: document.title };
+function showMode() {
+  const project = form.elements.topic.value === 'project';
+  // The page's styles give fields their own display, so show and hide them with style.display.
+  document.querySelector('#project-fields').style.display = project ? 'grid' : 'none';
+  document.querySelector('#product-field').style.display = project ? 'none' : '';
+  document.querySelector('#message-label').textContent = project ? 'Describe your idea' : 'Message';
+  form.elements.message.placeholder = project ? 'What should it do, who will use it, and what problem does it solve? Plain words are perfect.' : '';
+  form.elements.message.maxLength = project ? 5000 - PROJECT_PREFIX_ROOM : 5000;
+  title.textContent = project ? 'Tell us about your project' : normalText.title;
+  intro.textContent = project ? "Have an idea? Let's build it. Tell us what you need, and we'll get back to you by email to talk it through. No commitment, and no question is too small." : normalText.intro;
+  document.title = project ? 'Start a Project · Artemis Studios' : normalText.page;
+}
+form.elements.topic.addEventListener('change', showMode);
+showMode();
+
 const emailOk = value => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 
 form.addEventListener('submit', async event => {
@@ -25,7 +45,7 @@ form.addEventListener('submit', async event => {
   const data = Object.fromEntries(new FormData(form));
   const name = String(data.name || '').trim();
   const email = String(data.email || '').trim();
-  const message = String(data.message || '').trim();
+  let message = String(data.message || '').trim();
 
   form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
   const problems = [];
@@ -46,6 +66,21 @@ form.addEventListener('submit', async event => {
   try { last = Number(localStorage.getItem('contact-last-sent')) || 0; } catch {}
   if (Date.now() - last < 30_000) { say('Message already sent. Wait a few seconds before sending another.', 'error'); return; }
 
+  // The database keeps its five topics, so a project is saved as "business" with the details on top of the message.
+  let savedTopic = data.topic || 'general';
+  if (savedTopic === 'project') {
+    savedTopic = 'business';
+    const budget = String(data.budget || '').trim().slice(0, 80);
+    message = [
+      'NEW PROJECT ENQUIRY',
+      `What they need: ${data.kind || 'Not sure yet'}`,
+      `When: ${data.timeline || 'Not sure yet'}`,
+      `Budget: ${budget || 'Not given'}`,
+      '',
+      message,
+    ].join('\n').slice(0, 5000);
+  }
+
   const button = form.querySelector('[type=submit]');
   button.disabled = true;
   say('Sending…');
@@ -54,8 +89,8 @@ form.addEventListener('submit', async event => {
     if (!client) throw Object.assign(new Error('offline'), { code: 'no-client' });
     const { error } = await client.from('contact_messages').insert({
       name, email, message,
-      topic: data.topic || 'general',
-      project_id: data.project || null,
+      topic: savedTopic,
+      project_id: data.topic === 'project' ? null : (data.project || null),
     });
     if (error) throw error;
     try { localStorage.setItem('contact-last-sent', String(Date.now())); } catch {}

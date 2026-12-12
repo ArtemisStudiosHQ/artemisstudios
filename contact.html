@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="blend.css?v=20261211s">
   <script type="module" src="site.js?v=20261208d"></script>
   <script type="module" src="motion.js?v=20261211d"></script>
-  <script type="module" src="contact.js?v=20261211w"></script>
+  <script type="module" src="contact.js?v=20261212a"></script>
   <script type="module" src="links.js?v=20261208g"></script>
 </head>
 <body>
@@ -34,9 +34,9 @@
         <a href="index.html#services">Services</a>
         <a href="index.html#process">Process</a>
         <a href="index.html#studio">Studio</a>
-        <a class="button button-primary nav-cta" href="contact.html">Start a Project</a>
+        <a class="button button-primary nav-cta" href="contact.html?topic=project">Start a Project</a>
       </nav>
-      <a class="button button-primary header-cta" href="contact.html">Start a Project</a>
+      <a class="button button-primary header-cta" href="contact.html?topic=project">Start a Project</a>
       <span class="scroll-moon" aria-hidden="true" title="How far down the page you are">
         <svg viewBox="0 0 24 24"><circle class="moon-disc" cx="12" cy="12" r="8.5"/><path class="moon-lit" d=""/></svg>
       </span>
@@ -46,8 +46,8 @@
 
   <main id="content" class="page contact-page">
     <section class="contact-head">
-      <h1 class="page-title">Get in touch</h1>
-      <p>Questions, a problem with one of our products, or an idea for something we should make. Write to us and we'll reply by email.</p>
+      <h1 class="page-title" id="contact-title">Get in touch</h1>
+      <p id="contact-intro">Questions, a problem with one of our products, or a project you'd like built. Write to us and we'll reply by email.</p>
     </section>
 
     <div class="contact-grid">
@@ -61,17 +61,42 @@
             <label class="field">What's it about?
               <select name="topic">
                 <option value="general">A general question</option>
+                <option value="project">A new project</option>
                 <option value="support">Help with a product</option>
                 <option value="bug">Something isn't working</option>
                 <option value="business">Business or partnership</option>
                 <option value="press">Press</option>
               </select>
             </label>
-            <label class="field">Product <small>(optional)</small>
+            <label class="field" id="product-field">Product <small>(optional)</small>
               <select name="project"><option value="">Not about a product</option></select>
             </label>
           </div>
-          <label class="field">Message<textarea name="message" required maxlength="5000" rows="7"></textarea></label>
+          <div id="project-fields" style="display: none; gap: 1.1rem;">
+            <div class="field-two">
+              <label class="field">What do you need?
+                <select name="kind">
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="Website">A website</option>
+                  <option value="Web app">A web app or online tool</option>
+                  <option value="Mobile app">A phone app</option>
+                  <option value="Desktop app">A desktop app</option>
+                  <option value="Business system">A business system (sales, stock, staff)</option>
+                  <option value="Payments or integration">Payments or connecting systems</option>
+                </select>
+              </label>
+              <label class="field">When do you need it?
+                <select name="timeline">
+                  <option value="Not sure yet">Not sure yet</option>
+                  <option value="As soon as possible">As soon as possible</option>
+                  <option value="Within 1 to 3 months">Within 1 to 3 months</option>
+                  <option value="In more than 3 months">In more than 3 months</option>
+                </select>
+              </label>
+            </div>
+            <label class="field">Budget <small>(optional, a rough range is fine)</small><input name="budget" maxlength="80" autocomplete="off"></label>
+          </div>
+          <label class="field"><span id="message-label">Message</span><textarea name="message" required maxlength="5000" rows="7"></textarea></label>
           <label class="hp-field" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
           <div class="form-foot">
             <button class="button button-primary" type="submit">Send message</button>
