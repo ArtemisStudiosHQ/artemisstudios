@@ -13,7 +13,10 @@ function renderProjects() {
     : `Showing ${visible.length} of ${projects.length}`;
   grid.innerHTML = visible.length ? visible.map(project => {
     const phase = phaseInfo[project.phase] ? project.phase : 'new';
-    const action = project.downloads.length || Object.values(project.stores || {}).some(Boolean) ? 'Details and downloads' : 'Read more';
+    const stores = project.stores || {};
+    const action = stores.delivery === 'link'
+      ? (stores.web_app || project.projectUrl ? 'Details and link' : 'Read more')
+      : project.downloads.length || ['app_store', 'google_play', 'mac_app_store', 'microsoft_store', 'web_app'].some(k => stores[k]) ? 'Details and downloads' : 'Read more';
     return `<article class="project-card"><a class="project-open" href="${projectHref(project)}"><div class="project-visual">${projectArt(project)}<span class="project-status">${phaseMarkup(phase)}</span></div><div class="project-body"><span class="project-type">${esc(project.type || 'Digital product')}</span><h3>${esc(project.name)}</h3><p class="project-summary">${esc(project.summary)}</p><span class="project-action">${esc(action)}</span></div></a></article>`;
   }).join('') : `<div class="empty-projects"><h3>Nothing in this part of the sky yet.</h3><p>Try another collection or phase, or check back soon.</p></div>`;
 }

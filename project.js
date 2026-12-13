@@ -1,4 +1,10 @@
 import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261211w';
+import { GATEWAY_URL } from './site-config.js';
+
+// How people get a project, chosen in the Studio Portal: "download" (files) or "link" (a web app or site).
+// Stored inside store_links so no database change is needed; the link is the Web app address, or the project website.
+const isLink = p => p.stores?.delivery === 'link';
+const linkOf = p => [p.stores?.web_app, p.projectUrl].find(u => /^https?:\/\//.test(String(u || ''))) || '';
 
 const root = document.querySelector('#project-root');
 const id = new URLSearchParams(location.search).get('id') || '';
@@ -116,6 +122,7 @@ function notesMarkup(text) {
 }
 
 function getPanel(p, visitor) {
+  if (isLink(p)) return linkPanel(p);
   const stores = Object.entries(p.stores || {}).filter(([key, url]) => url && STORES[key]);
   const best = bestFor(p.downloads, visitor);
   const yourStore = stores.find(([key]) => STORES[key].os === visitor.os && key !== 'web_app');
@@ -149,7 +156,26 @@ function getPanel(p, visitor) {
   return `<div class="p-get">${parts.join('')}</div>`;
 }
 
+function linkPanel(p) {
+  const link = linkOf(p), parts = [];
+  const stores = Object.entries(p.stores || {}).filter(([key, url]) => url && STORES[key] && key !== 'web_app');
+  if (link) {
+    parts.push(`<a class="button button-primary button-get" href="${esc(link)}" target="_blank" rel="noopener" data-stat="link">Open ${esc(p.name)}<small>Runs in your browser, nothing to install</small></a>`);
+  } else {
+    const phase = phaseInfo[p.phase] ? p.phase : 'new';
+    parts.push(`<span class="button button-disabled" aria-disabled="true">No link available yet</span>`);
+    parts.push(`<p class="p-get-note">${esc(phaseInfo[phase].name)}: ${esc(phaseInfo[phase].description)} The link will appear here when it is ready to try.</p>`);
+  }
+  if (stores.length) parts.push(`<div class="p-get-stores">${stores.map(([k, u]) => storeBadge(k, u)).join('')}</div>`);
+  const links = [];
+  if (p.releaseNotes) links.push('<a href="#whats-new">What\'s new</a>');
+  if (p.projectUrl && p.projectUrl !== link) links.push(`<a href="${esc(p.projectUrl)}" target="_blank" rel="noopener">Project website</a>`);
+  if (links.length) parts.push(`<div class="p-get-links">${links.join('')}</div>`);
+  return `<div class="p-get">${parts.join('')}</div>`;
+}
+
 function downloadsSection(p, visitor) {
+  if (isLink(p)) return '';
   const stores = Object.entries(p.stores || {}).filter(([key, url]) => url && STORES[key]);
   if (!p.downloads.length && !stores.length) return '';
   const best = bestFor(p.downloads, visitor);
@@ -217,8 +243,31 @@ function render(p, visitor) {
   setupGallery();
   setupDemo();
   wireVideos(root);
+  countVisit(p);
   if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView();
 }
+
+// ── Counts for the Studio Portal: page views, download clicks and link opens (gateway, src/stats.js) ──
+// Nothing identifies the visitor. Skipped while testing on this computer.
+let shown = null, viewSent = '';
+const counting = () => GATEWAY_URL && !/^(localhost|127\.|\[::1\])/.test(location.hostname) && 'sendBeacon' in navigator;
+function sendStat(project, kind, platform = '') {
+  if (!counting()) return;
+  try { navigator.sendBeacon(`${GATEWAY_URL}/api/stats/hit`, new Blob([JSON.stringify({ project, kind, platform })], { type: 'text/plain' })); } catch { /* counts are best effort */ }
+}
+function countVisit(p) {
+  shown = p;
+  if (viewSent !== p.id) { viewSent = p.id; sendStat(p.id, 'view'); }
+}
+root.addEventListener('click', event => {
+  const a = event.target.closest('a'); if (!a || !shown) return;
+  if (a.hasAttribute('download')) {
+    const d = shown.downloads.find(item => fileHref(item) === a.getAttribute('href'));
+    sendStat(shown.id, 'download', d ? String(d.platform || 'other') : 'other');
+  } else if (a.dataset.stat === 'link' || (a.classList.contains('store-badge') && a.getAttribute('href') === shown.stores?.web_app)) {
+    sendStat(shown.id, 'link');
+  }
+});
 
 function renderMissing() {
   document.title = 'Project not found — Artemis Studios';
