@@ -66,9 +66,30 @@ if (story && win && sticky && steps.length) {
 
 // ── Footer: list the products from the catalogue ──
 const footerProducts = document.querySelector('#footer-products');
+// ── Hero pill: follows the project's stage and version set in the Studio Portal ──
+const heroPill = document.querySelector('.hero-pill');
+const PILL_WORDS = { new: 'is coming soon', crescent: 'is in development', gibbous: 'is in beta', full: 'is out now' };
+const PILL_MOON = {
+  new: '<circle cx="12" cy="12" r="9"/><circle class="moon-shadow" cx="12" cy="12" r="8.4"/>',
+  crescent: '<circle cx="12" cy="12" r="9"/><circle class="moon-shadow" cx="16" cy="12" r="8"/>',
+  gibbous: '<circle cx="12" cy="12" r="9"/><ellipse class="moon-shadow" cx="5.5" cy="12" rx="2.7" ry="8.5"/>',
+  full: '<circle cx="12" cy="12" r="9"/>',
+};
+const fillPill = list => {
+  if (!heroPill || !list?.length) return;
+  const id = new URL(heroPill.href, location.href).searchParams.get('id');
+  const p = list.find(x => x.id === id);
+  if (!p || !PILL_WORDS[p.phase]) return;
+  const label = `${p.name}${p.version ? ` ${p.version}` : ''} ${PILL_WORDS[p.phase]}`;
+  const svg = heroPill.querySelector('svg');
+  if (svg) svg.innerHTML = PILL_MOON[p.phase];
+  [...heroPill.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).forEach(n => n.remove());
+  heroPill.append(label);
+};
 (async () => {
-  if (!footerProducts) return;
-  const fill = list => { if (list?.length) footerProducts.innerHTML = `<h4>Products</h4>${list.slice(0, 5).map(p => `<a href="${projectHref(p)}">${esc(p.name)}</a>`).join('')}`; };
-  fill(await loadLocal());
-  fill(await loadOnline());
+  const fill = list => { if (footerProducts && list?.length) footerProducts.innerHTML = `<h4>Products</h4>${list.slice(0, 5).map(p => `<a href="${projectHref(p)}">${esc(p.name)}</a>`).join('')}`; };
+  if (footerProducts) fill(await loadLocal());
+  // Only the Portal's live data changes the pill, so it never flips between an old and a new stage.
+  const online = await loadOnline();
+  fill(online); fillPill(online);
 })();
