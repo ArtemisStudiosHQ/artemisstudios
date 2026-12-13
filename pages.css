@@ -232,6 +232,8 @@
 .yt-play:hover .yt-icon { transform: translate(-50%, -50%) scale(1.08); }
 .yt-icon svg { width: 1.6rem; height: 1.6rem; margin-left: .2rem; fill: var(--on-accent); }
 .g-body .yt-wrap { max-width: 40rem; }
+.g-videos { display: grid; gap: 1.1rem; }
+.g-head .g-videos { max-width: 48rem; }
 .yt-out { display: block; background: radial-gradient(120% 90% at 50% 0%, rgba(140, 100, 255, .35), transparent 70%), rgba(20, 12, 60, .75); }
 .yt-out:hover .yt-icon { transform: translate(-50%, -50%) scale(1.08); }
 .yt-host { position: absolute; right: 0; bottom: .9rem; left: 0; color: var(--ink-soft); font-size: .9rem; text-align: center; }

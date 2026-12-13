@@ -90,7 +90,7 @@ export const normalize = row => {
     requirements: list(row.requirements), releaseNotes: row.release_notes || row.releaseNotes || '',
     // Only guides switched on in the Studio Portal, and only questions with an answer, reach visitors.
     guides: list(row.guides).filter(g => g && g.published !== false && g.slug && g.title && list(g.steps).length)
-      .map(g => ({ ...g, steps: list(g.steps).filter(st => st && (st.title || st.text || st.image_url || st.video_url)) })),
+      .map(g => ({ ...g, videos: linksOf(g), steps: list(g.steps).filter(Boolean).map(st => ({ ...st, videos: linksOf(st) })).filter(st => st.title || st.text || st.image_url || st.videos.length) })),
     faqs: list(row.faqs).filter(f => f && f.question && f.answer),
     demoVideo: row.demo_video && /^https:\/\//.test(row.demo_video.url || '') ? row.demo_video.url : '',
     videos: list(row.videos).filter(v => v && videoLink(v.url)),
@@ -105,6 +105,9 @@ export const categoryName = c => CATEGORY_NAMES[c] || String(c || '').trim();
 export const categoryKey = c => categoryName(c).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ── Videos ──
+// Every link saved on a guide or a step (a list now; older saves had a single video_url), cleaned, no repeats.
+const linksOf = x => [...new Set([...list(x.video_urls), x.video_url].map(videoLink).filter(Boolean))];
+
 // A YouTube link split into its video id (v) and playlist id (list). Works with watch, youtu.be, shorts,
 // embed and playlist addresses. Either part is '' when the link has none.
 export function youtubeRef(url) {
