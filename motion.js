@@ -108,7 +108,8 @@ function buildSky() {
   // A tab that loads hidden or at zero size reports 0 here; use a typical size until
   // the real one arrives (the resize handler rebuilds), so the maths never hits 0/0.
   W = root.clientWidth || window.innerWidth || 1280; H = (tallestViewport() || root.clientHeight || 800) + BLEED * 2;
-  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  // 1.5 is sharp enough for soft stars and draws about half the pixels of 2 on high-resolution screens.
+  dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
   canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
   root.style.setProperty('--sky-h', `${H}px`);
@@ -323,8 +324,15 @@ function draw(now) {
   ctx.globalAlpha = 1;
 }
 
+// Lighter sky: after the opening, the stars only twinkle, so 30 frames a second is plenty (60 while the
+// pointer bends the light). Once the visitor has scrolled past the hero, the sky stops animating and is
+// only redrawn when the page scrolls. The glass panels then don't have to re-blur a moving sky each frame.
+let lastDraw = 0;
+const settled = now => now - introStart > 2600 && pointer.amount < 0.01 && !pointer.active;
+const pastHero = () => window.scrollY > (hero?.offsetHeight || H);
 function loop(now) {
-  draw(now);
+  if (settled(now) && pastHero()) { running = false; draw(now); return; }
+  if (!settled(now) || now - lastDraw >= 32) { lastDraw = now; draw(now); }
   frame = requestAnimationFrame(loop);
 }
 const start = () => { if (motionOk && !running && !document.hidden) { running = true; frame = requestAnimationFrame(loop); } };
@@ -358,6 +366,9 @@ if (canvas && ctx) {
     root.classList.toggle('motion-ok', motionOk);
     if (motionOk) { introStart = performance.now() - 2200; start(); } else { stop(); pointer.active = false; requestDraw(); }
   });
+
+  // The sky moves with the page: back near the top it twinkles again; further down, one redraw per scroll.
+  window.addEventListener('scroll', () => { if (!running) { if (!pastHero() && motionOk) start(); else requestDraw(); } }, { passive: true });
 
   // Lens input: only while the pointer is over the hero.
   const setPointer = (clientX, clientY) => {
