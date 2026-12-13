@@ -25,6 +25,7 @@ function render(project, guide) {
       <div class="g-meta"><span class="guide-kind">${esc(GUIDE_KINDS[guide.kind] || 'Guide')}</span><span>${esc(project.name)}</span><span>${steps.length} step${steps.length === 1 ? '' : 's'}</span></div>
       <h1 class="page-title g-title">${esc(guide.title)}</h1>
       ${guide.summary ? `<p class="g-summary">${esc(guide.summary)}</p>` : ''}
+      ${guide.video_url ? videoCard(guide.video_url, guide.title) : ''}
     </header>
     <div class="g-layout">
       ${steps.length > 3 ? `<nav class="g-toc" aria-label="Steps in this guide"><b>Steps</b><ol>${steps.map((st, i) => `<li><a href="#step-${i + 1}">${esc(st.title || `Step ${i + 1}`)}</a></li>`).join('')}</ol></nav>` : ''}

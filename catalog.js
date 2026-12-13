@@ -93,7 +93,7 @@ export const normalize = row => {
       .map(g => ({ ...g, steps: list(g.steps).filter(st => st && (st.title || st.text || st.image_url || st.video_url)) })),
     faqs: list(row.faqs).filter(f => f && f.question && f.answer),
     demoVideo: row.demo_video && /^https:\/\//.test(row.demo_video.url || '') ? row.demo_video.url : '',
-    videos: list(row.videos).filter(v => v && youtubeId(v.url)),
+    videos: list(row.videos).filter(v => v && videoLink(v.url)),
     createdAt: row.created_at || '',
   };
 };
@@ -105,43 +105,78 @@ export const categoryName = c => CATEGORY_NAMES[c] || String(c || '').trim();
 export const categoryKey = c => categoryName(c).toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ── Videos ──
-// The YouTube video id from any normal YouTube address (watch, youtu.be, shorts, embed), or ''.
-export function youtubeId(url) {
+// A YouTube link split into its video id (v) and playlist id (list). Works with watch, youtu.be, shorts,
+// embed and playlist addresses. Either part is '' when the link has none.
+export function youtubeRef(url) {
   try {
     const u = new URL(String(url || '').trim());
     const host = u.hostname.replace(/^www\.|^m\./, '');
-    let id = '';
-    if (host === 'youtu.be') id = u.pathname.slice(1);
-    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/) || [])[1] || '';
-    return /^[A-Za-z0-9_-]{11}$/.test(id) ? id : '';
-  } catch { return ''; }
+    let v = '';
+    if (host === 'youtu.be') v = u.pathname.slice(1);
+    else if (host === 'youtube.com' || host === 'youtube-nocookie.com') v = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|embed|live)\/([^/?#]+)/) || [])[1] || '';
+    else return { v: '', list: '' };
+    const list = u.searchParams.get('list') || '';
+    return { v: /^[A-Za-z0-9_-]{11}$/.test(v) ? v : '', list: /^[A-Za-z0-9_-]{10,64}$/.test(list) ? list : '' };
+  } catch { return { v: '', list: '' }; }
+}
+export const youtubeId = url => youtubeRef(url).v;
+export const isYoutube = url => { const r = youtubeRef(url); return !!(r.v || r.list); };
+// Any web link, made safe to put in a page: http(s) only. A link typed without https:// gets it added.
+export function videoLink(url) {
+  let s = String(url || '').trim();
+  if (!s) return '';
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = `https://${s.replace(/^\/+/, '')}`;
+  try { const u = new URL(s); return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.href : ''; } catch { return ''; }
 }
 
-// A YouTube video that costs nothing until someone presses play: a thumbnail and a play button.
+// A YouTube video or playlist that costs nothing until someone presses play: a thumbnail and a play button.
 // Pressing play swaps in YouTube's privacy-enhanced player (youtube-nocookie.com).
 export function videoCard(url, title = '') {
-  const id = youtubeId(url);
-  if (!id) return '';
-  const label = title ? `Play video: ${title}` : 'Play video';
+  const { v, list } = youtubeRef(url);
+  if (!v && !list) {
+    // Not YouTube: a card that opens the link in a new tab.
+    const href = videoLink(url);
+    if (!href) return '';
+    const host = new URL(href).hostname.replace(/^www\./, '');
+    return `<div class="yt-wrap"><a class="yt yt-out" href="${esc(href)}" target="_blank" rel="noopener" aria-label="${esc(`Watch the video${title ? `: ${title}` : ''} (opens ${host} in a new tab)`)}">
+      <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
+      <span class="yt-host">${esc(host)}</span>
+    </a><a class="yt-link" href="${esc(href)}" target="_blank" rel="noopener">Watch on ${esc(host)}</a></div>`;
+  }
+  const playlist = !v;
+  const label = `${playlist ? 'Play playlist' : 'Play video'}${title ? `: ${title}` : ''}`;
+  const watch = playlist ? `https://www.youtube.com/playlist?list=${list}` : `https://www.youtube.com/watch?v=${v}${list ? `&list=${list}` : ''}`;
+  // A playlist link has no video id, so its thumbnail is looked up in wireVideos().
   // The "Watch on YouTube" link stays under the player, in case YouTube won't play it inside the page.
-  return `<div class="yt-wrap"><div class="yt" data-yt="${id}" data-title="${esc(title)}">
+  return `<div class="yt-wrap"><div class="yt" data-yt="${v}" data-list="${list}" data-title="${esc(title)}">
     <button type="button" class="yt-play" aria-label="${esc(label)}">
-      <img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+      <img${v ? ` src="https://i.ytimg.com/vi/${v}/hqdefault.jpg"` : ''} alt="" loading="lazy" decoding="async">
       <span class="yt-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 7.5v9l7.5-4.5z"/></svg></span>
     </button>
-  </div><a class="yt-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a></div>`;
+  </div><a class="yt-link" href="${watch}" target="_blank" rel="noopener">${playlist ? 'Watch the playlist on YouTube' : 'Watch on YouTube'}</a></div>`;
 }
 export function wireVideos(scope = document) {
-  scope.querySelectorAll('.yt').forEach(box => box.querySelector('.yt-play')?.addEventListener('click', () => {
-    const frame = document.createElement('iframe');
-    frame.src = `https://www.youtube-nocookie.com/embed/${box.dataset.yt}?autoplay=1&rel=0`;
-    frame.title = box.dataset.title || 'YouTube video';
-    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.allowFullscreen = true;
-    box.replaceChildren(frame);
-    box.classList.add('is-playing');
-  }, { once: true }));
+  scope.querySelectorAll('.yt').forEach(box => {
+    const { yt, list } = box.dataset;
+    const img = box.querySelector('.yt-play img');
+    // Playlist thumbnail: YouTube's public oEmbed lookup gives the first video's picture.
+    if (img && !yt && list) {
+      fetch(`https://www.youtube.com/oembed?format=json&url=${encodeURIComponent(`https://www.youtube.com/playlist?list=${list}`)}`)
+        .then(r => (r.ok ? r.json() : null))
+        .then(d => { if (d && /^https:\/\/i\.ytimg\.com\//.test(d.thumbnail_url || '')) img.src = d.thumbnail_url; })
+        .catch(() => {});
+    }
+    box.querySelector('.yt-play')?.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${yt || 'videoseries'}?${list ? `list=${list}&` : ''}autoplay=1&rel=0`;
+      frame.title = box.dataset.title || 'YouTube video';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      box.replaceChildren(frame);
+      box.classList.add('is-playing');
+    }, { once: true });
+  });
 }
 
 export const GUIDE_KINDS = { install: 'Installation', setup: 'Setup', howto: 'How-to' };
