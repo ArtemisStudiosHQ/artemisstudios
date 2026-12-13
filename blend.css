@@ -590,3 +590,10 @@ body { background-color: var(--sky); }
 .contact-line svg { width: 1.05rem; height: 1.05rem; flex: none; opacity: .8; }
 a.contact-line:hover { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .social-link { transition: none; } .social-link:hover { transform: none; } }
+
+/* Each moon wears its phase colour, the same one its planet glows with:
+   new moon crimson (dashed ring), crescent turquoise, gibbous violet, full moon gold. */
+.moon-symbol.phase-new circle:first-child, .phase-badge.phase-new svg circle:first-child { fill: transparent; stroke: var(--rose); }
+.moon-symbol.phase-crescent circle:first-child, .phase-badge.phase-crescent svg circle:first-child { fill: var(--teal); stroke: var(--teal); }
+.moon-symbol.phase-gibbous circle:first-child, .phase-badge.phase-gibbous svg circle:first-child { fill: var(--violet); stroke: var(--violet); }
+.moon-symbol.phase-full circle:first-child, .phase-badge.phase-full svg circle:first-child { fill: var(--gold); stroke: var(--gold); }

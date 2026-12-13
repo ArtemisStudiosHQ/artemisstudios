@@ -23,12 +23,10 @@ export const phaseMarkup = phase => {
 
 // Every project is drawn as a planet. An uploaded picture becomes the small icon at its centre.
 export const projectArt = project => {
-  // The portal saves every project as "violet", so spread the hues by id to keep the planets distinct.
-  // Gold is the full-moon colour, so only released projects may wear it.
-  const hues = project.phase === 'full' ? ['violet', 'rose', 'gold', 'teal'] : ['violet', 'rose', 'teal'];
-  const accent = project.accent && project.accent !== 'violet' && hues.includes(project.accent)
-    ? project.accent
-    : hues[[...String(project.id || project.name || '')].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % hues.length];
+  // The planet's colour follows the moon phase, so it changes as the project grows:
+  // new moon crimson, crescent turquoise, gibbous violet, full moon (released) gold like a sunrise.
+  const PHASE_HUE = { new: 'rose', crescent: 'teal', gibbous: 'violet', full: 'gold' };
+  const accent = PHASE_HUE[project.phase] || 'rose';
   const glyph = project.glyph && project.glyph !== '✳' ? project.glyph : (project.name || 'A').trim().charAt(0);
   const body = project.artwork
     ? `<img class="planet-icon" src="${esc(project.artwork)}" alt="" loading="lazy">`
