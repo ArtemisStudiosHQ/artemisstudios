@@ -5,7 +5,7 @@ import { esc, getClient } from './catalog.js?v=20261213b';
 import { SOCIAL_BY_KEY, CONTACT_ICONS, iconSvg, socialUrl, phoneHref, emailOk } from './social-icons.js?v=20261211s';
 
 const CACHE = 'artemis-site-details';
-const STATIC_EMAIL = 'contact.artemis.care@gmail.com';
+const STATIC_EMAIL = 'contact@artemisstudios.dev';
 
 const clean = row => ({
   email: emailOk(row?.email) ? String(row.email).trim() : '',
