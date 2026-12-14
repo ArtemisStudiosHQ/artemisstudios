@@ -1,6 +1,16 @@
 import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261213b';
 import { GATEWAY_URL } from './site-config.js';
 
+const BUTTON_ICONS = {
+  pay: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg>',
+  watch: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  open: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>',
+};
+const buttonIcon = b => /gateway|pay/i.test(`${b.label} ${b.url}`) ? BUTTON_ICONS.pay : /observatory|watch|monitor/i.test(`${b.label} ${b.url}`) ? BUTTON_ICONS.watch : BUTTON_ICONS.open;
+// Extra buttons come from the Studio Portal. Before they were editable there, Artemis POS had the gateway button built in.
+const extraButtons = p => Array.isArray(p.stores?.buttons)
+  ? p.stores.buttons.filter(b => b && b.label && /^https:\/\//i.test(String(b.url || '')))
+  : p.id === 'artemis-pos' ? [{ label: 'Open Payment Gateway', url: '/gateway/', gateway: true }] : [];
 // How people get a project, chosen in the Studio Portal: "download" (files) or "link" (a web app or site).
 // Stored inside store_links so no database change is needed; the link is the Web app address, or the project website.
 const isLink = p => p.stores?.delivery === 'link';
@@ -145,7 +155,7 @@ function getPanel(p, visitor) {
     parts.push(`<span class="button button-disabled" aria-disabled="true">${phase === 'full' ? 'Download coming soon' : 'Not available to download yet'}</span>`);
     parts.push(`<p class="p-get-note">${esc(phaseInfo[phase].name)}: ${esc(phaseInfo[phase].description)} ${phase === 'full' ? '' : 'Downloads will appear here when it is ready to try.'}</p>`);
   }
-  if (p.id === 'artemis-pos') parts.push('<div class="p-get-gateway" data-gateway-block><a class="button button-quiet" href="/gateway/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M7 15h3"/></svg>Open Payment Gateway</a></div>');
+  for (const b of extraButtons(p)) parts.push(`<div class="p-get-gateway"${b.gateway ? ' data-gateway-block' : ''}><a class="button button-quiet" href="${esc(b.url)}"${b.gateway ? '' : ' target="_blank" rel="noopener"'}>${buttonIcon(b)}${esc(b.label)}</a></div>`);
   const otherStores = stores.filter(s => s !== yourStore || !phone);
   if (otherStores.length) parts.push(`<div class="p-get-stores">${otherStores.map(([k, u]) => storeBadge(k, u)).join('')}</div>`);
   const links = [];
