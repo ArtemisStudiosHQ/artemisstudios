@@ -76,13 +76,14 @@
     <main id="content" class="page legal-page">
     <div class="legal">
     <h1 class="page-title">Privacy Policy</h1>
-    <p class="updated">Effective date: 13 December 2026</p>
+    <p class="updated">Effective date: 15 December 2026</p>
     <p class="lede">At Artemis Studios, we build software that keeps your information under your control. This Privacy Policy explains what information we collect, how we use it, and the choices available to you when you use our website and our applications.</p>
 
     <section class="summary">
       <h2>Summary</h2>
       <ul>
         <li>Business data entered into Artemis POS is stored on your own devices. Artemis Studios does not collect, access or store it.</li>
+        <li>The Artemis POS Observatory lets you view your shop from anywhere. Everything it shows is locked on your shop's devices before it leaves them, and only your Observatory password can unlock it. Artemis Studios cannot read it.</li>
         <li>We collect personal information only when you provide it to us directly, for example when you contact us or create a payment gateway account.</li>
         <li>We do not sell, rent or trade personal information.</li>
         <li>Our website may display advertising provided by Google, which uses cookies. You can manage your advertising preferences at any time.</li>
@@ -90,12 +91,12 @@
     </section>
 
     <h2>1. Scope of this policy</h2>
-    <p>This Privacy Policy applies to the Artemis Studios website at artemisstudios.dev (the "Website"), the Artemis POS application ("Artemis POS"), the Artemis Payment Gateway (the "Gateway"), and any other application that links to this policy (together, the "Services"). In this policy, "Artemis Studios", "we", "us" and "our" refer to Artemis Studios, and "you" and "your" refer to any person who uses the Services. Where a particular application handles information differently, it will provide a separate notice.</p>
+    <p>This Privacy Policy applies to the Artemis Studios website at artemisstudios.dev (the "Website"), the Artemis POS application ("Artemis POS"), the Artemis Payment Gateway (the "Gateway"), the Artemis POS Observatory (the "Observatory"), and any other application that links to this policy (together, the "Services"). In this policy, "Artemis Studios", "we", "us" and "our" refer to Artemis Studios, and "you" and "your" refer to any person who uses the Services. Where a particular application handles information differently, it will provide a separate notice.</p>
 
     <h2>2. Information stored on your devices</h2>
     <p>Artemis POS is designed to operate locally. Information you enter into the application, including products, prices, inventory, sales, receipts, customer records, credit balances, staff details, attendance, payroll and access PINs, is stored on the devices on which you use Artemis POS. This information is not transmitted to Artemis Studios, and we have no means of accessing it.</p>
     <ul>
-      <li><strong>Device linking.</strong> When you link additional devices to your business, they exchange information directly with one another over your local network. This information does not pass through servers operated by Artemis Studios.</li>
+      <li><strong>Device linking.</strong> When you link additional devices to your business, they exchange information directly with one another over your local network. When they are not on the same network, they can exchange it through the Observatory relay described in section 3.3. That information is encrypted on your devices with your shop's own key before it is sent, and the relay cannot read it.</li>
       <li><strong>Backups.</strong> Backup files are created by you and stored in a location you choose. You may protect them with a password. Artemis Studios does not receive copies of your backups.</li>
     </ul>
 
@@ -103,17 +104,34 @@
     <h3>3.1 Information you provide to us</h3>
     <ul>
       <li><strong>Enquiries.</strong> When you submit our contact form, we collect your name, email address, the subject of your enquiry and the content of your message.</li>
-      <li><strong>Gateway accounts.</strong> When you register for the Gateway, we collect your business name, email address and password. Passwords are stored only in a protected, non-reversible form.</li>
+      <li><strong>Gateway accounts.</strong> When you register for the Gateway, we collect your business name, email address and password. Passwords are stored only in a protected, non-reversible form. If you choose to sign in with Google, we receive your Google account identifier and email address from Google, and nothing else from your Google account. When someone signs in to your account, we email you the time, the type of browser and an approximate location (city and country) so you can spot a sign-in that wasn't you. This information is sent in the email and is not stored.</li>
       <li><strong>Payment provider credentials.</strong> If you connect a payment provider such as Paystack, Hubtel or Flutterwave, we store the credentials you provide in encrypted form. They are used solely to process payments on your behalf and are never transmitted to your point-of-sale devices.</li>
     </ul>
     <h3>3.2 Information generated when you use the Services</h3>
     <ul>
-      <li><strong>Payment records.</strong> For each mobile money payment processed through the Gateway, we keep a transaction reference, amount, currency and status. The customer's phone number is transmitted to your payment provider to request the payment and is not retained by Artemis Studios.</li>
-      <li><strong>Search queries.</strong> When you use Artemis AI or the online product search within Artemis POS, the text of your query is sent to the Gateway's search service and to third-party search engines (Bing and DuckDuckGo) in order to return results. No other business data is included with these queries.</li>
+      <li><strong>Payment records.</strong> For each mobile money payment processed through the Gateway, we keep a transaction reference, amount, currency and status. The customer's phone number is transmitted to your payment provider to request the payment and is not retained by Artemis Studios. To stop the same phone receiving repeated payment prompts, a scrambled (hashed) form of the number is kept for up to two minutes, then discarded. If a payment provider sends a payment report that the Gateway cannot use, the Gateway keeps the report's payment details (reference, amount and status, without the customer's name or phone number) for 30 days, so the payment can be checked.</li>
+      <li><strong>Search queries.</strong> When you use Artemis AI or the online product search within Artemis POS, the text of your query is sent to the Gateway's search service and to third-party sources (Brave Search, Bing, DuckDuckGo, Wikipedia and Open Food Facts) in order to return results. No other business data is included with these queries.</li>
       <li><strong>Update checks.</strong> Artemis POS may contact GitHub, where our releases are published, to determine whether a newer version is available. No personal or business information is included in this request. Updates are downloaded only at your direction.</li>
       <li><strong>Website statistics.</strong> We record aggregate daily totals of page views, download requests and link activity for each project on the Website. These totals do not include IP addresses, cookies or any other identifier. We also use Cloudflare Web Analytics, a cookie-free service that measures overall visitor traffic.</li>
     </ul>
-    <h3>3.3 Information processed by service providers</h3>
+    <h3>3.3 The Artemis POS Observatory</h3>
+    <p>The Observatory is a website that lets a shop owner watch sales and change prices, costs and stock from anywhere. It works through a small relay, run by Artemis Studios on Cloudflare, that passes messages between the shop's devices and the owner's browser.</p>
+    <ul>
+      <li><strong>Encrypted end to end.</strong> Sales, products, prices, stock and every other shop detail are encrypted on the shop's devices before they are sent. They can be unlocked only with a key made from the shop's Observatory password, in the owner's browser. The relay passes them on without being able to read them, and Artemis Studios cannot read them either.</li>
+      <li><strong>Your password.</strong> Your Observatory password never leaves your browser. It is used there to make the key that unlocks your shop's information. It is checked by your shop's own computer, not by Artemis Studios. After five wrong passwords, sign-in is paused for 15 minutes.</li>
+      <li><strong>What the relay keeps.</strong> For each shop, the relay keeps the shop code, a protected, non-reversible form of the shop's connection secret, random identifiers for the shop's devices, and the times of recent set-up and email requests (to limit how often they can be made). Product changes made in the Observatory while every shop device is off are kept, still encrypted, until a shop device collects them, for at most 7 days and at most 200 changes. Nothing else is stored.</li>
+      <li><strong>Confirmation emails.</strong> When you set up the Observatory or reset its password, a 6-digit code can be emailed to the owner email chosen on your shop's main computer. The address is passed to our email provider, Resend, to send that one email, and is not stored by the relay.</li>
+      <li><strong>Your browser.</strong> To keep you signed in, the Observatory stores your shop code, the shop name, the unlock key and the last figures it showed (encrypted) in your browser's storage. Your theme choice is stored there too. Signing out removes everything except the theme choice. This information stays on your device.</li>
+      <li><strong>Connection details.</strong> Like any website, the relay receives your IP address and the times you connect. It does not log or keep them. Cloudflare, which runs the relay, handles them under its own privacy policy.</li>
+    </ul>
+    <h3>3.4 How the Observatory and the Gateway work together</h3>
+    <p>The Observatory and the Gateway are separate services. They run on different Cloudflare accounts, have separate storage and share no data, passwords or keys. The Observatory never contacts the Gateway, and the Gateway never contacts the Observatory.</p>
+    <ul>
+      <li>Mobile money payments always go from your shop's devices to the Gateway and then to your payment provider. The Observatory cannot start, approve or refund a payment, and it can never make a sale.</li>
+      <li>When the Observatory shows payment figures, such as today's mobile money total, they come from your shop's own computer, encrypted as described above. They do not come from the Gateway.</li>
+      <li>Signing in to one does not sign you in to the other. Each has its own password.</li>
+    </ul>
+    <h3>3.5 Information processed by service providers</h3>
     <p>Certain third parties process limited technical information when you use the Website. Fonts are delivered by Google Fonts, which receives your IP address when your browser requests them. Our hosting providers, GitHub and Cloudflare, may retain standard server logs, including IP addresses, for security and operational purposes. Each provider handles this information under its own privacy policy.</p>
 
     <h2>4. How we use information</h2>
@@ -121,6 +139,7 @@
     <ul>
       <li>respond to your enquiries and provide support;</li>
       <li>operate the Gateway and process payments that you initiate;</li>
+      <li>pass encrypted messages between your shop's devices and the Observatory;</li>
       <li>protect the security of your account, including by ending inactive Gateway sessions after 60 minutes;</li>
       <li>understand, in aggregate, how the Website is used so that we can improve it; and</li>
       <li>comply with applicable legal obligations.</li>
@@ -141,7 +160,9 @@
     <p>We do not sell, rent or trade personal information. We share information only:</p>
     <ul>
       <li>with your chosen payment provider, to the extent necessary to process a payment you initiate;</li>
-      <li>with service providers that host or operate our infrastructure, including Supabase, Cloudflare and GitHub, solely to provide the Services; and</li>
+      <li>with service providers that host or operate our infrastructure, including Supabase, Cloudflare and GitHub, solely to provide the Services;</li>
+      <li>with Resend, our email provider, to send account confirmation, password reset, sign-in alert and Observatory code emails;</li>
+      <li>with Google, only if you choose to sign in to the Gateway with Google; and</li>
       <li>where required by law, or where necessary to protect the rights, safety or security of our users or of Artemis Studios.</li>
     </ul>
 
@@ -151,13 +172,16 @@
       <li>Gateway payment records are deleted automatically after 45 days.</li>
       <li>Gateway registrations that are not confirmed within 7 days are deleted automatically.</li>
       <li>Gateway account information is retained until you ask us to close your account.</li>
+      <li>Gateway payment reports that could not be used are deleted automatically after 30 days.</li>
+      <li>Observatory product changes waiting for a shop device are deleted once a device collects them, or after 7 days at most.</li>
+      <li>The Observatory relay's record of a shop (its shop code, protected connection secret and device identifiers) is kept while the shop uses the Observatory, and removed on request.</li>
     </ul>
 
     <h2>8. Security</h2>
-    <p>We use appropriate technical measures to protect the information we hold, including encryption of payment provider credentials, protected password storage, optional two-step verification and automatic expiry of inactive sessions. No method of transmission or storage is completely secure, but we work to protect your information and review our safeguards regularly.</p>
+    <p>We use appropriate technical measures to protect the information we hold, including encryption of payment provider credentials, end-to-end encryption of everything the Observatory shows, protected password storage, optional two-step verification and automatic expiry of inactive sessions. No method of transmission or storage is completely secure, but we work to protect your information and review our safeguards regularly.</p>
 
     <h2>9. Your rights and choices</h2>
-    <p>You may ask us to access, correct or delete personal information we hold about you, or to close your Gateway account. To make a request, contact us at <a href="mailto:contact@artemisstudios.dev">contact@artemisstudios.dev</a>. We will respond within a reasonable time and may need to verify your identity before acting on a request.</p>
+    <p>You may ask us to access, correct or delete personal information we hold about you, or to close your Gateway account or remove your shop from the Observatory. To make a request, contact us at <a href="mailto:contact@artemisstudios.dev">contact@artemisstudios.dev</a>. We will respond within a reasonable time and may need to verify your identity before acting on a request.</p>
 
     <h2>10. Children's privacy</h2>
     <p>The Services are intended for businesses and are not directed to children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has provided us with personal information, please contact us and we will delete it.</p>
