@@ -1,4 +1,4 @@
-import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261213b';
+import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261215a';
 import { GATEWAY_URL } from './site-config.js';
 
 const BUTTON_ICONS = {
@@ -95,6 +95,8 @@ const fileHref = d => {
 const rowLabel = d => d.label && d.label !== 'Download' ? d.label : platformOf(d).label;
 const rowMeta = (d, version) => [platformOf(d).short, d.file_name, formatBytes(d.size), version ? `Version ${version}` : ''].filter(Boolean).join(', ');
 const storeBadge = (key, url) => `<a class="store-badge" href="${esc(url)}" target="_blank" rel="noopener">${STORE_ICONS[key] || ''}<span><small>${esc(STORES[key].lead)}</small><b>${esc(STORES[key].label)}</b></span></a>`;
+const validDate = v => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ''));
+const plannedFor = p => (Array.isArray(p.stores?.planned_platforms) ? p.stores.planned_platforms : []).map(x => String(x).trim()).filter(Boolean).slice(0, 12);
 const formatDate = value => {
   if (!value) return '';
   const date = new Date(`${String(value).slice(0, 10)}T12:00:00`);
@@ -216,9 +218,12 @@ function render(p, visitor) {
   const facts = [
     p.version && ['Version', esc(p.version)],
     p.releasedOn && ['Released', esc(formatDate(p.releasedOn))],
+    validDate(p.stores?.concept_on) && ['Concept date', esc(formatDate(p.stores.concept_on))],
+    !p.releasedOn && validDate(p.stores?.planned_on) && ['Planned release', esc(formatDate(p.stores.planned_on))],
     ['Stage', `${esc(phaseInfo[phase].name)}, ${esc(phaseInfo[phase].label.toLowerCase())}`],
     categoryName(p.category) && ['Collection', esc(categoryName(p.category))],
     p.platforms.length && ['Works on', `<div class="chip-row">${p.platforms.map(x => `<span>${esc(x)}</span>`).join('')}</div>`],
+    plannedFor(p).length && ['Planned for', `<div class="chip-row">${plannedFor(p).map(x => `<span>${esc(x)}</span>`).join('')}</div>`],
     p.requirements.length && ['Requirements', `<ul class="fact-list">${p.requirements.map(r => `<li>${esc(r)}</li>`).join('')}</ul>`],
   ].filter(Boolean);
 
