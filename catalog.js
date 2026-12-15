@@ -122,8 +122,6 @@ export function youtubeRef(url) {
     return { v: /^[A-Za-z0-9_-]{11}$/.test(v) ? v : '', list: /^[A-Za-z0-9_-]{10,64}$/.test(list) ? list : '' };
   } catch { return { v: '', list: '' }; }
 }
-export const youtubeId = url => youtubeRef(url).v;
-export const isYoutube = url => { const r = youtubeRef(url); return !!(r.v || r.list); };
 // Any web link, made safe to put in a page: http(s) only. A link typed without https:// gets it added.
 export function videoLink(url) {
   let s = String(url || '').trim();
@@ -210,10 +208,14 @@ export const getClient = () => {
   return supabasePromise;
 };
 
+// Released first, then gibbous (beta), crescent (in development), new moon (concept). Newest first within each phase.
+const PHASE_ORDER = { full: 0, gibbous: 1, crescent: 2, new: 3 };
+const byPhase = list => list.slice().sort((a, b) => (PHASE_ORDER[a.phase] ?? 3) - (PHASE_ORDER[b.phase] ?? 3));
+
 export const loadLocal = async () => {
   try {
     const data = await fetch('projects.json').then(r => (r.ok ? r.json() : []));
-    return Array.isArray(data) ? data.map(normalize) : [];
+    return Array.isArray(data) ? byPhase(data.map(normalize)) : [];
   } catch { return []; }
 };
 
@@ -224,7 +226,7 @@ export const loadOnline = async () => {
     if (!client) return null;
     const { data, error } = await client.from('projects').select('*').eq('published', true).order('created_at', { ascending: false });
     if (error) throw error;
-    return (data || []).map(normalize);
+    return byPhase((data || []).map(normalize));
   } catch (error) {
     console.warn('Using the local project catalog because the online catalog could not be reached.', error);
     return null;

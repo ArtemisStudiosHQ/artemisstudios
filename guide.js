@@ -1,4 +1,4 @@
-import { esc, richText, videoCard, wireVideos, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261215a';
+import { esc, richText, videoCard, wireVideos, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261215c';
 
 // One guide: /guide.html?p=<project id>&g=<guide slug>. Guides are written in the Studio Portal.
 const params = new URLSearchParams(location.search);

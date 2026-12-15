@@ -75,8 +75,8 @@ main, .site-footer, .platform-strip { position: relative; z-index: 1; }
 .section-head h2, .studio-intro h2, .closing-section h2 { font-weight: 700; font-variation-settings: "wdth" 104; letter-spacing: -.04em; }
 .chart-item, .section-label { font-weight: 700; font-variation-settings: "wdth" 100; letter-spacing: -.05em; line-height: .86; }
 
-.page-title, .dialog-copy h2 { font-weight: 700; font-variation-settings: "wdth" 104; }
-.page-h, .project-body h3, .contact-sent h2, .portal-body .portal-wrap h1 { font-weight: 700; font-variation-settings: "wdth" 102; }
+.page-title { font-weight: 700; font-variation-settings: "wdth" 104; }
+.page-h,.project-body h3,.contact-sent h2 { font-weight: 700; font-variation-settings: "wdth" 102; }
 .brand-name, .store-badge b, .feature-group h3, .dl-os, .contact-aside h2, .principle h3, .empty-projects h3 { font-variation-settings: "wdth" 100; }
 
 /* Heading words rise out of a mask. The mask gets room on each side, so tight letter-spacing

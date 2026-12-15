@@ -1,7 +1,7 @@
 // Contact details and social links from the Studio Portal ("Contact and social links"), shown in the
 // footer of every page and on the contact page. Stored in Supabase (site_details). Until they load, or
 // if they can't, the page keeps the email written into it.
-import { esc, getClient } from './catalog.js?v=20261215a';
+import { esc, getClient } from './catalog.js?v=20261215c';
 import { SOCIAL_BY_KEY, CONTACT_ICONS, iconSvg, socialUrl, phoneHref, emailOk } from './social-icons.js?v=20261211s';
 
 const CACHE = 'artemis-site-details';

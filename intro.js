@@ -4,7 +4,6 @@
 // then sharpens out of a blur and the hunter steps in. A click, tap or key press skips to the end.
 
 const root = document.documentElement;
-const EASE = 'cubic-bezier(.16, 1, .3, 1)';
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 
