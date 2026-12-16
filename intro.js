@@ -10,6 +10,7 @@ const nextFrame = () => new Promise(resolve => requestAnimationFrame(resolve));
 const end = () => {
   if (window.__artemisIntroDone) return;
   window.__artemisIntroDone = true;
+  window.__artemisIntroPlaying = false;
   root.classList.remove('word-intro');
   root.classList.add('word-written');
   window.dispatchEvent(new Event('artemis:intro-end'));
@@ -18,6 +19,7 @@ const end = () => {
 if (root.classList.contains('word-intro')) play();
 
 async function play() {
+  window.__artemisIntroPlaying = true; // the 5 s safety switch in <head> leaves a started intro alone
   const word = document.querySelector('.wordmark span');
   if (!word) return end();
 
