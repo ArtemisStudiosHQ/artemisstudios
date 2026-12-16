@@ -1,0 +1,56 @@
+# Every 10 minutes, writes a full page for each published project (for example artemis-pos.html),
+# plus pages.json and sitemap.xml, and saves them to this repository. GitHub Pages then publishes them.
+# Run it by hand any time: Actions tab > Project pages > Run workflow.
+name: Project pages
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: project-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Write the project pages
+        run: node scripts/build-project-pages.mjs
+
+      - name: Save them if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.html' pages.json sitemap.xml
+          if git diff --cached --quiet; then
+            # GitHub pauses scheduled jobs after 60 days with no changes, so save a date once a month.
+            last=$(git log -1 --format=%ct)
+            if [ $(( $(date +%s) - last )) -gt 2592000 ]; then
+              date -u +%Y-%m-%d > .github/last-check.txt
+              git add .github/last-check.txt
+              git commit -m "Monthly check that project pages are up to date"
+              git push
+            else
+              echo "No changes."
+            fi
+            exit 0
+          fi
+          git commit -m "Update project pages"
+          git push
+          # Ask GitHub Pages to publish now. Harmless if it was already going to.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" >/dev/null 2>&1 || true
