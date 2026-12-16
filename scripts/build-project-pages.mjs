@@ -179,6 +179,15 @@ function markdown(text) {
   return out.join('\n    ');
 }
 const longDate = d => { const t = new Date(`${d}T12:00:00Z`); return isNaN(t) ? '' : t.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+const closing = (h, line, a, b) => `
+    <section class="closing-section">
+      <h2>${h}</h2>
+      <p>${line}</p>
+      <div class="hero-actions">
+        <a href="${a[0]}" class="button button-primary">${a[1]}</a>
+        <a href="${b[0]}" class="button button-quiet">${b[1]}</a>
+      </div>
+    </section>`;
 function shellPage(file, title, desc, main, extraHead = '') {
   const url = `${SITE}/${file}`;
   let html = aboutShell
@@ -218,7 +227,7 @@ for (const a of articles) {
     ${a.description ? `<p class="lede">${esc(a.description)}</p>` : ''}
     ${markdown(a.body)}
     ${others.length ? `<aside class="summary article-more"><h2>More articles</h2><ul>${others.map(o => `<li><a href="${o.file}">${esc(o.title)}</a></li>`).join('')}</ul></aside>` : ''}
-    </article>
+    </article>${closing('Running a shop?', 'Artemis POS keeps your stock, cash, mobile money and credit in one place, and works without the internet.', ['artemis-pos.html', 'See Artemis POS'], ['contact.html', 'Ask us a question'])}
   </main>`;
   await put(a.file, shellPage(a.file, `${a.title} — Artemis Studios`, short(a.description || a.title, 160), main, `<script type="application/ld+json">${ld}</script>`));
   articleList.push({ file: a.file, title: a.title, date: a.date });
@@ -229,7 +238,7 @@ for (const a of articles) {
     <h1 class="page-title">Articles</h1>
     <p class="lede">Practical advice for people who run shops and small businesses: stock, cash, mobile money, pricing, credit and the tools that help.</p>
     ${articles.length ? `<ul class="article-list">${articles.map(a => `<li><a href="${a.file}"><b>${esc(a.title)}</b>${a.description ? `<span>${esc(a.description)}</span>` : ''}<small>${esc([a.topic, longDate(a.date)].filter(Boolean).join(', '))}</small></a></li>`).join('')}</ul>` : '<p>New articles are on the way.</p>'}
-    </div>
+    </div>${closing('Want an article on something else?', 'Tell us what you would like to read about, or ask us anything about running your shop.', ['contact.html', 'Send us a message'], ['help.html', 'Help and guides'])}
   </main>`;
   await put('articles.html', shellPage('articles.html', 'Articles — Artemis Studios', 'Practical advice for shops and small businesses: counting stock, handling cash and mobile money, pricing, selling on credit and choosing tools.', main));
 }

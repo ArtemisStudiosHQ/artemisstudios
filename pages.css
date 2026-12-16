@@ -424,3 +424,11 @@
 .legal.article p, .legal.article ul, .legal.article ol { margin: 0 0 1.05rem; }
 .legal.article .lede { margin-bottom: 1.6rem; }
 .legal.article .updated { margin-bottom: 1.4rem; }
+
+/* Privacy, About, Articles and each article: the text column grows with the screen instead of staying
+   one fixed width, and the type grows a little on big screens so lines stay comfortable to read. */
+.legal-page .legal { max-width: clamp(46rem, 58vw, 70rem); font-size: clamp(1rem, .78rem + .32vw, 1.22rem); }
+.legal-page .legal .page-title { font-size: clamp(2.6rem, 1.6rem + 3vw, 5rem); }
+@media (min-width: 1500px) {
+  .legal-page .article-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
