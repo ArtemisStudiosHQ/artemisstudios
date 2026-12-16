@@ -26,6 +26,17 @@ const moonPath = (p, cx = 12, cy = 12, r = 8.5) => {
   const rx = (r * Math.abs(1 - 2 * p)).toFixed(2);
   return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${p < 0.5 ? 0 : 1} ${cx} ${cy - r}Z`;
 };
+// Its colour follows the phases too, blending from one to the next:
+// new moon crimson, crescent turquoise, gibbous violet, full moon gold.
+const moonDisc = document.querySelector('.scroll-moon .moon-disc');
+const PHASE_STOPS = [[0, [240, 139, 208]], [0.3, [132, 219, 227]], [0.72, [202, 140, 255]], [1, [255, 201, 139]]];
+const phaseColour = p => {
+  let i = 1;
+  while (i < PHASE_STOPS.length - 1 && p > PHASE_STOPS[i][0]) i++;
+  const [a, ca] = PHASE_STOPS[i - 1], [b, cb] = PHASE_STOPS[i];
+  const t = Math.min(1, Math.max(0, (p - a) / (b - a)));
+  return `rgb(${ca.map((v, k) => Math.round(v + (cb[k] - v) * t)).join(' ')})`;
+};
 let scrollQueued = false;
 const onScroll = () => {
   if (scrollQueued) return;
@@ -35,6 +46,9 @@ const onScroll = () => {
     const max = root.scrollHeight - window.innerHeight;
     const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     moonLit?.setAttribute('d', moonPath(p));
+    const colour = phaseColour(p);
+    if (moonLit) moonLit.style.fill = colour;
+    if (moonDisc) moonDisc.style.stroke = colour;
     header?.classList.toggle('is-scrolled', window.scrollY > 24);
     if (!motionOk) requestDraw();
   });

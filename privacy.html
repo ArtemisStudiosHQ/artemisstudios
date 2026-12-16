@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="pages.css?v=20261215c">
   <link rel="stylesheet" href="blend.css?v=20261215c">
   <script type="module" src="site.js?v=20261208d"></script>
-  <script type="module" src="motion.js?v=20261213a"></script>
+  <script type="module" src="motion.js?v=20261216a"></script>
   <script type="module" src="links.js?v=20261208g"></script>
   <style>
     .legal { max-width: 46rem; margin: 0 auto; }
@@ -76,7 +76,7 @@
     <main id="content" class="page legal-page">
     <div class="legal">
     <h1 class="page-title">Privacy Policy</h1>
-    <p class="updated">Effective date: 15 December 2026</p>
+    <p class="updated">Effective date: 16 December 2026</p>
     <p class="lede">At Artemis Studios, we build software that keeps your information under your control. This Privacy Policy explains what information we collect, how we use it, and the choices available to you when you use our website and our applications.</p>
 
     <section class="summary">
@@ -115,13 +115,14 @@
       <li><strong>Website statistics.</strong> We record aggregate daily totals of page views, download requests and link activity for each project on the Website. These totals do not include IP addresses, cookies or any other identifier. We also use Cloudflare Web Analytics, a cookie-free service that measures overall visitor traffic.</li>
     </ul>
     <h3>3.3 The Artemis POS Observatory</h3>
-    <p>The Observatory is a website that lets a shop owner watch sales and change prices, costs and stock from anywhere. It works through a small relay, run by Artemis Studios on Cloudflare, that passes messages between the shop's devices and the owner's browser.</p>
+    <p>The Observatory is a website that lets a shop owner watch sales, staff activity, cash, stock and money owed, change prices, costs and stock, and receive alerts, from anywhere. It works through a small relay, run by Artemis Studios on Cloudflare, that passes messages between the shop's devices and the owner's browser.</p>
     <ul>
       <li><strong>Encrypted end to end.</strong> Sales, products, prices, stock and every other shop detail are encrypted on the shop's devices before they are sent. They can be unlocked only with a key made from the shop's Observatory password, in the owner's browser. The relay passes them on without being able to read them, and Artemis Studios cannot read them either.</li>
       <li><strong>Your password.</strong> Your Observatory password never leaves your browser. It is used there to make the key that unlocks your shop's information. It is checked by your shop's own computer, not by Artemis Studios. After five wrong passwords, sign-in is paused for 15 minutes.</li>
-      <li><strong>What the relay keeps.</strong> For each shop, the relay keeps the shop code, a protected, non-reversible form of the shop's connection secret, random identifiers for the shop's devices, and the times of recent set-up and email requests (to limit how often they can be made). Product changes made in the Observatory while every shop device is off are kept, still encrypted, until a shop device collects them, for at most 7 days and at most 200 changes. Nothing else is stored.</li>
+      <li><strong>What the relay keeps.</strong> For each shop, the relay keeps the shop code, a protected, non-reversible form of the shop's connection secret, random identifiers for the shop's devices, and the times of recent set-up and email requests (to limit how often they can be made), and a key pair it uses to send that shop's alerts. Product changes made in the Observatory while every shop device is off are kept, still encrypted, until a shop device collects them, for at most 7 days and at most 200 changes. Nothing else is stored.</li>
       <li><strong>Confirmation emails.</strong> When you set up the Observatory or reset its password, a 6-digit code can be emailed to the owner email chosen on your shop's main computer. The address is passed to our email provider, Resend, to send that one email, and is not stored by the relay.</li>
-      <li><strong>Your browser.</strong> To keep you signed in, the Observatory stores your shop code, the shop name, the unlock key and the last figures it showed (encrypted) in your browser's storage. Your theme choice is stored there too. Signing out removes everything except the theme choice. This information stays on your device.</li>
+      <li><strong>Alerts.</strong> If you turn on alerts in a browser, that browser's push service (such as Google, Apple, Mozilla or Microsoft, depending on the browser) gives it an address for alerts. That address is saved on your shop's devices, not by the relay. Each alert is encrypted on your shop's device with your shop's key, then passed by the relay to the push service, which delivers it to your browser. Neither the relay nor the push service can read it. The relay keeps no copy. Turning alerts off, or signing out, removes that browser's address.</li>
+      <li><strong>Your browser.</strong> To keep you signed in, the Observatory stores your shop code, the shop name, the unlock key and the last figures it showed (encrypted) in your browser's storage. Your theme choice is stored there too. Signing out removes everything except the theme choice, and turns off alerts on that browser. This information stays on your device.</li>
       <li><strong>Connection details.</strong> Like any website, the relay receives your IP address and the times you connect. It does not log or keep them. Cloudflare, which runs the relay, handles them under its own privacy policy.</li>
     </ul>
     <h3>3.4 How the Observatory and the Gateway work together</h3>
@@ -139,7 +140,7 @@
     <ul>
       <li>respond to your enquiries and provide support;</li>
       <li>operate the Gateway and process payments that you initiate;</li>
-      <li>pass encrypted messages between your shop's devices and the Observatory;</li>
+      <li>pass encrypted messages between your shop's devices and the Observatory, including alerts you turn on;</li>
       <li>protect the security of your account, including by ending inactive Gateway sessions after 60 minutes;</li>
       <li>understand, in aggregate, how the Website is used so that we can improve it; and</li>
       <li>comply with applicable legal obligations.</li>
@@ -162,7 +163,8 @@
       <li>with your chosen payment provider, to the extent necessary to process a payment you initiate;</li>
       <li>with service providers that host or operate our infrastructure, including Supabase, Cloudflare and GitHub, solely to provide the Services;</li>
       <li>with Resend, our email provider, to send account confirmation, password reset, sign-in alert and Observatory code emails;</li>
-      <li>with Google, only if you choose to sign in to the Gateway with Google; and</li>
+      <li>with Google, only if you choose to sign in to the Gateway with Google;</li>
+      <li>with your browser's push service, only if you turn on Observatory alerts, to deliver alerts that it cannot read; and</li>
       <li>where required by law, or where necessary to protect the rights, safety or security of our users or of Artemis Studios.</li>
     </ul>
 

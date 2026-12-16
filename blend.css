@@ -154,6 +154,7 @@ main, .site-footer, .platform-strip { position: relative; z-index: 1; }
 .hero-pill:hover { background: rgba(174, 98, 236, .34); border-color: rgba(226, 187, 255, .5); }
 .hero-pill .moon-symbol { width: 1.35rem; height: 1.35rem; padding: .12rem; border-radius: 50%; background: #37155d; }
 .motion-ok:not(.is-ready) .hero-pill { opacity: 0; }
+.hero-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
 
 /* Platforms */
 .platform-strip {

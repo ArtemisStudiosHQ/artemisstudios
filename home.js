@@ -66,8 +66,10 @@ if (story && win && sticky && steps.length) {
 
 // ── Footer: list the products from the catalogue ──
 const footerProducts = document.querySelector('#footer-products');
-// ── Hero pill: follows the project's stage and version set in the Studio Portal ──
-const heroPill = document.querySelector('.hero-pill');
+// ── Hero pills: one for each project that is out now or in beta, released first.
+// Each follows the stage and version set in the Studio Portal, and its moon wears the phase colour. ──
+const heroPills = document.querySelector('.hero-pills');
+const PILL_PHASES = ['full', 'gibbous'];
 const PILL_WORDS = { new: 'is coming soon', crescent: 'is in development', gibbous: 'is in beta', full: 'is out now' };
 const PILL_MOON = {
   new: '<circle cx="12" cy="12" r="9"/><circle class="moon-shadow" cx="12" cy="12" r="8.4"/>',
@@ -76,15 +78,12 @@ const PILL_MOON = {
   full: '<circle cx="12" cy="12" r="9"/>',
 };
 const fillPill = list => {
-  if (!heroPill || !list?.length) return;
-  const id = new URL(heroPill.href, location.href).searchParams.get('id');
-  const p = list.find(x => x.id === id);
-  if (!p || !PILL_WORDS[p.phase]) return;
-  const label = `${p.name}${p.version ? ` ${p.version}` : ''} ${PILL_WORDS[p.phase]}`;
-  const svg = heroPill.querySelector('svg');
-  if (svg) svg.innerHTML = PILL_MOON[p.phase];
-  [...heroPill.childNodes].filter(n => n.nodeType === Node.TEXT_NODE).forEach(n => n.remove());
-  heroPill.append(label);
+  if (!heroPills || !list?.length) return;
+  const shown = list.filter(p => PILL_PHASES.includes(p.phase))
+    .sort((a, b) => PILL_PHASES.indexOf(a.phase) - PILL_PHASES.indexOf(b.phase))
+    .slice(0, 4);
+  if (!shown.length) return;
+  heroPills.innerHTML = shown.map(p => `<a class="hero-pill" href="${projectHref(p)}"><svg class="moon-symbol phase-${p.phase}" viewBox="0 0 24 24" aria-hidden="true">${PILL_MOON[p.phase]}</svg>${esc(`${p.name}${p.version ? ` ${p.version}` : ''} ${PILL_WORDS[p.phase]}`)}</a>`).join('');
 };
 (async () => {
   const fill = list => { if (footerProducts && list?.length) footerProducts.innerHTML = `<h4>Products</h4>${list.slice(0, 5).map(p => `<a href="${projectHref(p)}">${esc(p.name)}</a>`).join('')}`; };
