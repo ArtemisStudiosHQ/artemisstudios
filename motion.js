@@ -411,8 +411,7 @@ if (canvas && ctx) {
 onScroll();
 
 // ── Project cards: a light that follows the pointer, and a gentle tilt ──
-const grid = document.querySelector('#project-grid');
-if (grid && finePointer.matches && motionOk) {
+for (const grid of document.querySelectorAll('.project-grid')) if (finePointer.matches && motionOk) {
   grid.addEventListener('pointermove', event => {
     const card = event.target.closest('.project-open');
     if (!card) return;
@@ -430,6 +429,7 @@ if (grid && finePointer.matches && motionOk) {
 }
 
 // Cards are redrawn by the filters; fade each new set in so the change is easy to follow.
+const grid = document.querySelector('#project-grid');
 if (grid && motionOk) {
   const animateCards = () => grid.querySelectorAll('.project-card:not(.card-enter)').forEach((card, index) => {
     card.style.setProperty('--delay', `${Math.min(index, 8) * 0.06}s`);

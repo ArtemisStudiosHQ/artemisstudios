@@ -95,7 +95,26 @@ export const normalize = row => {
     demoVideo: row.demo_video && /^https:\/\//.test(row.demo_video.url || '') ? row.demo_video.url : '',
     videos: list(row.videos).filter(v => v && videoLink(v.url)),
     createdAt: row.created_at || '',
+    credit: creditOf((row.store_links || row.stores || {}).credit || row.credit),
   };
+};
+
+// ── Who made it ──
+// Artemis Studios' own products, work built for a client, built with a partner, work we helped build, and templates.
+const CREDIT_KINDS = ['client', 'partner', 'helped', 'template'];
+const creditOf = c => {
+  const kind = CREDIT_KINDS.includes(c?.kind) ? c.kind : 'studio';
+  return { kind, company: String(c?.company || '').trim(), url: /^https?:\/\//i.test(c?.url || '') ? c.url : '', role: String(c?.role || '').trim(), ownPage: kind === 'studio' || c?.own_page !== false };
+};
+export const isStudio = p => !p.credit || p.credit.kind === 'studio';
+// The badge on cards and the line on project pages, like "Built for Adom Mart".
+export const creditText = p => {
+  const { kind, company } = p.credit || {};
+  if (kind === 'client') return company ? `Built for ${company}` : 'Client project';
+  if (kind === 'partner') return company ? `Built with ${company}` : 'Partner project';
+  if (kind === 'helped') return company ? `Helped build, for ${company}` : 'We helped build it';
+  if (kind === 'template') return 'Template';
+  return '';
 };
 
 // Collections. The first three were the original fixed ones and are stored as short keys; any collection

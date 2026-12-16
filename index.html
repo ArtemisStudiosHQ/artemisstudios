@@ -28,12 +28,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <!-- Opening: the big name writes itself out of its A on every load (intro.js). Decided before first paint. -->
   <script>try{var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){r.classList.add('word-intro');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);setTimeout(function(){if(!window.__artemisIntroDone){window.__artemisIntroDone=true;r.classList.remove('word-intro');r.classList.add('word-written');dispatchEvent(new Event('artemis:intro-end'))}},5000)}}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261215c">
+  <link rel="stylesheet" href="styles.css?v=20261216a">
   <link rel="stylesheet" href="blend.css?v=20261216a">
-  <script type="module" src="app.js?v=20261213b"></script>
-  <script type="module" src="motion.js?v=20261216a"></script>
-  <script type="module" src="scroll.js?v=20261210s"></script>
-  <script type="module" src="home.js?v=20261216a"></script>
+  <script type="module" src="app.js?v=20261216a"></script>
+  <script type="module" src="motion.js?v=20261216b"></script>
+  <script type="module" src="scroll.js?v=20261216a"></script>
+  <script type="module" src="home.js?v=20261216b"></script>
   <script type="module" src="intro.js?v=20261215c"></script>
   <style>
     /* "Have an idea? Let's build it." box under What We Build. */
@@ -128,6 +128,25 @@
 
       <div id="project-grid" class="project-grid" aria-live="polite"></div>
       <p class="catalog-note">More is on the way. New projects show up here once they're ready for people to try.</p>
+    </section>
+
+    <!-- Client and partner work, kept apart from the studio's own products -->
+    <section id="client-work" class="work-section credit-section" aria-labelledby="client-work-title" hidden>
+      <div class="section-head">
+        <h2 id="client-work-title">Client work</h2>
+        <p>Websites and apps we've made for other businesses, or together with them. Each card says who it was for and what our part was.</p>
+      </div>
+      <div id="client-grid" class="project-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Templates: what a website or app could look like -->
+    <section id="templates" class="work-section credit-section" aria-labelledby="templates-title" hidden>
+      <div class="section-head">
+        <h2 id="templates-title">Templates</h2>
+        <p>Sample designs that show what your website or app could look like. If you like one, we can make it yours.</p>
+      </div>
+      <div id="template-grid" class="project-grid" aria-live="polite"></div>
+      <p class="catalog-note"><a class="project-action" href="contact.html?topic=project">Start a project</a></p>
     </section>
 
     <!-- Showcase: the app answers as you scroll -->

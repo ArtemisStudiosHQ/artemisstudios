@@ -1,4 +1,15 @@
-import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline } from './catalog.js?v=20261215c';
+import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline, isStudio, creditText } from './catalog.js?v=20261216a';
+
+// Client work: who it was for, with a link to them, and our part. Templates: an invitation to start one.
+function creditMarkup(p) {
+  if (isStudio(p)) return '';
+  const c = p.credit;
+  if (c.kind === 'template') return `<div class="p-credit-line"><p>This is a sample design. We can make one like it for your business.</p><a class="button button-primary" href="contact.html?topic=project">Start a project like this</a></div>`;
+  const who = c.company ? (c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.company)}</a>` : esc(c.company)) : '';
+  const lead = { client: 'Made for', partner: 'Made together with', helped: 'We helped build this for' }[c.kind];
+  return `<div class="p-credit-line">${who ? `<p>${lead} ${who}.</p>` : ''}${c.role ? `<p>Our part: ${esc(c.role)}</p>` : ''}</div>`;
+}
+
 import { GATEWAY_URL } from './site-config.js';
 
 const BUTTON_ICONS = {
@@ -136,6 +147,8 @@ function notesMarkup(text) {
 function getPanel(p, visitor) {
   if (isLink(p)) return linkPanel(p);
   const stores = Object.entries(p.stores || {}).filter(([key, url]) => url && STORES[key]);
+  // Client work and templates with nothing to download: just a button to the live website, if there is one.
+  if (!isStudio(p) && !p.downloads.length && !stores.length) return p.projectUrl ? `<div class="p-get"><a class="button button-primary button-get" href="${esc(p.projectUrl)}" target="_blank" rel="noopener">${p.credit.kind === 'template' ? 'See it live' : 'Visit the website'}</a></div>` : '';
   const best = bestFor(p.downloads, visitor);
   const yourStore = stores.find(([key]) => STORES[key].os === visitor.os && key !== 'web_app');
   const parts = [];
@@ -233,9 +246,10 @@ function render(p, visitor) {
       <div class="p-sky">${projectArt(p)}</div>
       <div class="p-head">
         <div>
-          <div class="p-meta">${phaseMarkup(phase)}<span>${esc(p.type || 'Digital product')}</span></div>
+          <div class="p-meta">${isStudio(p) ? phaseMarkup(phase) : `<span class="project-credit p-credit credit-${p.credit.kind}">${esc(creditText(p))}</span>`}<span>${esc(p.type || (isStudio(p) ? 'Digital product' : p.credit.kind === 'template' ? 'Sample design' : 'Client project'))}</span></div>
           <h1 id="p-title" class="page-title">${esc(p.name)}</h1>
           ${p.summary ? `<p class="p-summary">${esc(p.summary)}</p>` : ''}
+          ${creditMarkup(p)}
         </div>
         ${getPanel(p, visitor)}
       </div>

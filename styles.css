@@ -681,3 +681,14 @@ html.lenis, html.lenis body { height: auto; }
 .studio-section > .section-label { top: clamp(4rem, 12vh, 9rem); top: clamp(4rem, 12svh, 9rem); }
 .has-chart .section-label { display: block; }
 .has-chart .section-label .ltr { will-change: transform; }
+
+/* Client work and templates: a credit badge in place of the moon, so they never read as the studio's own products. */
+.project-credit { position: absolute; left: .75rem; top: .75rem; display: inline-flex; align-items: center; gap: .45rem; max-width: calc(100% - 1.5rem); padding: .3rem .75rem .3rem .55rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--sky) 82%, transparent); color: var(--ink); font: 600 .8rem var(--font-small); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.project-credit::before { content: ""; flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: var(--teal, #84dbe3); }
+.credit-partner .project-credit::before { background: var(--violet, #ca8cff); }
+.credit-helped .project-credit::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--teal, #84dbe3); }
+.credit-template .project-credit::before { border-radius: 2px; background: var(--gold, #ffc98b); }
+.project-role { color: var(--muted); font: 550 .88rem var(--font-small); }
+.project-open.is-static { cursor: default; }
+.credit-section { margin-top: clamp(3rem, 6vw, 5rem); }
+.credit-section[hidden] { display: none; }

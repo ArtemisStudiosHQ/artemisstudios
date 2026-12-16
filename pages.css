@@ -399,3 +399,10 @@
   .shots-count { min-width: 0; }
   .shots-arrow { width: 2.35rem; height: 2.35rem; }
 }
+
+/* Client work and templates on their own page */
+.project-credit.p-credit { position: static; max-width: none; }
+.p-credit-line { display: grid; gap: .35rem; justify-items: start; margin-top: 1rem; color: var(--ink-soft); font-size: 1rem; }
+.p-credit-line p { margin: 0; }
+.p-credit-line a:not(.button) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.p-credit-line .button { margin-top: .6rem; }

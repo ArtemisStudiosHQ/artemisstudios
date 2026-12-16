@@ -4,7 +4,7 @@
 //   slides in from the side as it arrives. Tied to the scroll position, so it plays backwards too.
 // - The process moons are drawn at their phase.
 // - The app window's clock shows the visitor's time.
-import { esc, loadLocal, loadOnline, projectHref } from './catalog.js?v=20261215c';
+import { esc, loadLocal, loadOnline, projectHref, isStudio } from './catalog.js?v=20261216a';
 
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -79,14 +79,14 @@ const PILL_MOON = {
 };
 const fillPill = list => {
   if (!heroPills || !list?.length) return;
-  const shown = list.filter(p => PILL_PHASES.includes(p.phase))
+  const shown = list.filter(p => isStudio(p) && PILL_PHASES.includes(p.phase))
     .sort((a, b) => PILL_PHASES.indexOf(a.phase) - PILL_PHASES.indexOf(b.phase))
     .slice(0, 4);
   if (!shown.length) return;
   heroPills.innerHTML = shown.map(p => `<a class="hero-pill" href="${projectHref(p)}"><svg class="moon-symbol phase-${p.phase}" viewBox="0 0 24 24" aria-hidden="true">${PILL_MOON[p.phase]}</svg>${esc(`${p.name}${p.version ? ` ${p.version}` : ''} ${PILL_WORDS[p.phase]}`)}</a>`).join('');
 };
 (async () => {
-  const fill = list => { if (footerProducts && list?.length) footerProducts.innerHTML = `<h4>Products</h4>${list.slice(0, 5).map(p => `<a href="${projectHref(p)}">${esc(p.name)}</a>`).join('')}`; };
+  const fill = list => { if (footerProducts && list?.length) footerProducts.innerHTML = `<h4>Products</h4>${list.filter(isStudio).slice(0, 5).map(p => `<a href="${projectHref(p)}">${esc(p.name)}</a>`).join('')}`; };
   if (footerProducts) fill(await loadLocal());
   // Only the Portal's live data changes the pill, so it never flips between an old and a new stage.
   const online = await loadOnline();

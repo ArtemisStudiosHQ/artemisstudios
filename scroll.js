@@ -330,8 +330,7 @@ async function start() {
   let resizeTimer;
   window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(remeasure, 150); });
   new ResizeObserver(remeasure).observe(document.querySelector('main'));
-  const grid = document.querySelector('#project-grid');
-  if (grid) new MutationObserver(() => { collect(); }).observe(grid, { childList: true });
+  document.querySelectorAll('.project-grid').forEach(grid => new MutationObserver(() => { collect(); }).observe(grid, { childList: true }));
   chartQuery.addEventListener?.('change', () => location.reload());
 
   const frame = time => {
