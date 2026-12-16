@@ -1,11 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://artemisstudios.dev/</loc><priority>1.0</priority></url>
+  <url><loc>https://artemisstudios.dev/about.html</loc><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/articles.html</loc><priority>0.8</priority></url>
   <url><loc>https://artemisstudios.dev/help.html</loc><priority>0.7</priority></url>
   <url><loc>https://artemisstudios.dev/contact.html</loc><priority>0.6</priority></url>
   <url><loc>https://artemisstudios.dev/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://artemisstudios.dev/artemis-pos.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://artemisstudios.dev/comparable.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://artemisstudios.dev/timely.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://artemisstudios.dev/seek.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://artemisstudios.dev/comparable.html</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-  <url><loc>https://artemisstudios.dev/artemis-pos.html</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://artemisstudios.dev/artemis-pos-installing-artemis-pos-on-windows.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://artemisstudios.dev/artemis-pos-installing-artemis-pos-on-a-mac.html</loc><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://artemisstudios.dev/how-to-choose-a-pos-system-for-a-small-business.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/how-to-count-stock-in-a-small-shop.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/how-to-price-products-for-profit.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/how-to-stop-cash-going-missing-from-the-drawer.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/mobile-money-at-the-counter-mistakes-to-avoid.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://artemisstudios.dev/selling-on-credit-without-losing-money.html</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
 </urlset>

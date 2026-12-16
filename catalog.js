@@ -200,7 +200,8 @@ export function wireVideos(scope = document) {
 }
 
 export const GUIDE_KINDS = { install: 'Installation', setup: 'Setup', howto: 'How-to' };
-export const guideHref = (project, guide) => `guide.html?p=${encodeURIComponent(project.id)}&g=${encodeURIComponent(guide.slug)}`;
+export const guideHref = (project, guide) => guideMap[`${project.id}/${guide.slug}`]?.file || `guide.html?p=${encodeURIComponent(project.id)}&g=${encodeURIComponent(guide.slug)}`;
+export const guidePageFor = (projectId, slug) => guideMap[`${projectId}/${slug}`]?.file || '';
 
 // Turns text typed in the Studio Portal into safe HTML: a blank line starts a new paragraph, lines starting
 // with "-" become a bullet list, lines starting with "1." a numbered list, and web addresses become links.
@@ -231,9 +232,9 @@ export const getClient = () => {
 const PHASE_ORDER = { full: 0, gibbous: 1, crescent: 2, new: 3 };
 const byPhase = list => list.slice().sort((a, b) => (PHASE_ORDER[a.phase] ?? 3) - (PHASE_ORDER[b.phase] ?? 3));
 
-let pageMap = {};
+let pageMap = {}, guideMap = {};
 export const pagesReady = typeof location === 'undefined' ? Promise.resolve() : fetch('pages.json', { cache: 'no-cache' })
-  .then(r => (r.ok ? r.json() : {})).then(d => { pageMap = d?.pages && typeof d.pages === 'object' ? d.pages : {}; }).catch(() => {});
+  .then(r => (r.ok ? r.json() : {})).then(d => { pageMap = d?.pages && typeof d.pages === 'object' ? d.pages : {}; guideMap = d?.guides && typeof d.guides === 'object' ? d.guides : {}; }).catch(() => {});
 
 export const loadLocal = async () => {
   await pagesReady;
@@ -258,7 +259,7 @@ export const loadOnline = async () => {
   }
 };
 
-// Projects with a full page of their own (written every hour by scripts/build-project-pages.mjs) link to it.
+// Projects with a full page of their own (written every 10 minutes by scripts/build-project-pages.mjs) link to it.
 // Until a project's page is written, project.html shows it.
 export const projectHref = project => pageMap[project.id]?.file || `project.html?id=${encodeURIComponent(project.id)}`;
 export const pageFor = id => pageMap[id]?.file || '';

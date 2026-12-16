@@ -1,10 +1,11 @@
-import { esc, richText, videoCard, wireVideos, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline } from './catalog.js?v=20261216b';
+import { esc, richText, videoCard, wireVideos, guideHref, GUIDE_KINDS, projectHref, loadLocal, loadOnline, pagesReady, guidePageFor } from './catalog.js?v=20261216c';
 
 // One guide: /guide.html?p=<project id>&g=<guide slug>. Guides are written in the Studio Portal.
 const params = new URLSearchParams(location.search);
-const projectId = params.get('p') || '';
-const slug = params.get('g') || '';
 const root = document.querySelector('#guide-root');
+// guide.html?p=…&g=… or a guide's own page, which names its guide on the box.
+const projectId = params.get('p') || root.dataset.p || '';
+const slug = params.get('g') || root.dataset.g || '';
 const back = document.querySelector('#guide-back');
 
 const ARROW_LEFT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';
@@ -85,9 +86,15 @@ function renderMissing() {
     const guide = project?.guides.find(g => g.slug === slug);
     return project && guide ? { project, guide } : null;
   };
+  // An old guide.html?p=…&g=… link moves to the guide's own page once it has one.
+  await pagesReady;
+  const own = guidePageFor(projectId, slug);
+  if (own && !root.dataset.p) { location.replace(`${own}${location.hash}`); return; }
   const local = find(await loadLocal());
   if (local) render(local.project, local.guide);
-  const online = find(await loadOnline());
+  const list = await loadOnline();
+  const online = find(list);
   if (online) render(online.project, online.guide);
-  else if (!local) renderMissing();
+  // On a guide's own page the written steps stay if the database can't be reached.
+  else if (!local && !(root.dataset.p && list === null)) renderMissing();
 })();

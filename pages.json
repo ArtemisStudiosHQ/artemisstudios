@@ -1,6 +1,14 @@
 {
- "built": "2026-12-16T17:28:21.991Z",
+ "built": "2026-12-16T18:12:44.736Z",
  "pages": {
+  "artemis-pos": {
+   "file": "artemis-pos.html",
+   "updated": "2026-12-16T08:47:01.883+00:00"
+  },
+  "comparable": {
+   "file": "comparable.html",
+   "updated": "2026-12-15T00:36:42.624+00:00"
+  },
   "timely": {
    "file": "timely.html",
    "updated": "2026-12-15T02:29:21.634+00:00"
@@ -8,14 +16,48 @@
   "seek": {
    "file": "seek.html",
    "updated": "2026-12-15T00:36:00.752+00:00"
+  }
+ },
+ "guides": {
+  "artemis-pos/installing-artemis-pos-on-windows": {
+   "file": "artemis-pos-installing-artemis-pos-on-windows.html",
+   "updated": "2026-12-16T08:47:01.883+00:00"
   },
-  "comparable": {
-   "file": "comparable.html",
-   "updated": "2026-12-15T00:36:42.624+00:00"
-  },
-  "artemis-pos": {
-   "file": "artemis-pos.html",
+  "artemis-pos/installing-artemis-pos-on-a-mac": {
+   "file": "artemis-pos-installing-artemis-pos-on-a-mac.html",
    "updated": "2026-12-16T08:47:01.883+00:00"
   }
- }
+ },
+ "articles": [
+  {
+   "file": "how-to-choose-a-pos-system-for-a-small-business.html",
+   "title": "How to choose a point of sale system for a small business",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "how-to-count-stock-in-a-small-shop.html",
+   "title": "How to count stock in a small shop, step by step",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "how-to-price-products-for-profit.html",
+   "title": "How to price your products so you actually make a profit",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "how-to-stop-cash-going-missing-from-the-drawer.html",
+   "title": "How to stop cash going missing from the till drawer",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "mobile-money-at-the-counter-mistakes-to-avoid.html",
+   "title": "Mobile money at the counter: mistakes that cost shops money",
+   "date": "2026-12-16"
+  },
+  {
+   "file": "selling-on-credit-without-losing-money.html",
+   "title": "Selling on credit without losing money",
+   "date": "2026-12-16"
+  }
+ ]
 }

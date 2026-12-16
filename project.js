@@ -1,4 +1,4 @@
-import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline, isStudio, creditText, pagesReady, pageFor } from './catalog.js?v=20261216b';
+import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline, isStudio, creditText, pagesReady, pageFor } from './catalog.js?v=20261216c';
 
 // Client work: who it was for, with a link to them, and our part. Templates: an invitation to start one.
 function creditMarkup(p) {

@@ -2,7 +2,8 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://*.googletagservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co https:; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev https://cloudflareinsights.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; media-src 'self'; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="google-adsense-account" content="ca-pub-2299790864126914">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#311252">
   <meta name="description" content="Guides and answers for every Artemis Studios app.">
@@ -26,12 +27,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261216a">
-  <link rel="stylesheet" href="pages.css?v=20261216a">
+  <link rel="stylesheet" href="pages.css?v=20261216c">
   <link rel="stylesheet" href="blend.css?v=20261215c">
   <script type="module" src="site.js?v=20261208d"></script>
   <script type="module" src="motion.js?v=20261216b"></script>
-  <script type="module" src="help.js?v=20261213b"></script>
+  <script type="module" src="help.js?v=20261216a"></script>
   <script type="module" src="links.js?v=20261208g"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2299790864126914" crossorigin="anonymous"></script>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -46,8 +48,8 @@
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <a href="index.html#work">Work</a>
         <a href="index.html#services">Services</a>
-        <a href="index.html#process">Process</a>
-        <a href="index.html#studio">Studio</a>
+        <a href="articles.html">Articles</a>
+        <a href="about.html">About</a>
         <a class="button button-primary nav-cta" href="contact.html?topic=project">Start a Project</a>
       </nav>
       <a class="button button-primary header-cta" href="contact.html?topic=project">Start a Project</a>
@@ -64,7 +66,7 @@
       <p>Step-by-step guides and answers for every app from the studio.</p>
       <label class="help-search"><span class="sr-only">Search guides and questions</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="help-search" type="search" placeholder="Search guides and questions" autocomplete="off"></label>
     </header>
-    <div id="help-root" aria-live="polite"><p class="help-empty">Loading…</p></div>
+    <div id="help-root" aria-live="polite"><section class="help-app"><a class="help-app-head" href="artemis-pos.html"><h2>Artemis POS</h2></a><div class="guide-grid"><a class="guide-card" href="artemis-pos-installing-artemis-pos-on-windows.html"><b>Installing Artemis POS on Windows</b><span class="guide-summary">Windows may warn you the first time you install Artemis POS. Here is how to get past &quot;Windows protected your PC&quot; and Smart App Control.</span><span class="guide-meta">5 steps</span></a><a class="guide-card" href="artemis-pos-installing-artemis-pos-on-a-mac.html"><b>Installing Artemis POS on a Mac</b><span class="guide-summary">macOS may stop Artemis POS the first time you open it. Here is how to open it safely, once, from System Settings.</span><span class="guide-meta">5 steps</span></a></div></section></div>
     <section class="closing-section">
       <h2>Need a hand?</h2>
       <p id="help-line">Questions, a problem, or an idea for what we should build next? Send us a message.</p>
@@ -86,7 +88,8 @@
         <a href="index.html#work">Work</a>
         <a href="index.html#services">Services</a>
         <a href="index.html#process">Process</a>
-        <a href="index.html#studio">About</a>
+        <a href="about.html">About</a>
+        <a href="articles.html">Articles</a>
       </div>
       <div class="footer-col">
         <h4>Products</h4>
@@ -107,7 +110,7 @@
     </div>
   </footer>
 
-<script type="module" src="site-details.js?v=20261213c"></script>
+<script type="module" src="site-details.js?v=20261216a"></script>
 <!-- Cloudflare Web Analytics (visitor counts, no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f4acd9effd7846359f0004b68f6de094"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

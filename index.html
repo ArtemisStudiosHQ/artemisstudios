@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1+B86HSh4W45m06UPRfhn6vB4RdSQT1cP2DxFp3IYZI=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev https://cloudflareinsights.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-1+B86HSh4W45m06UPRfhn6vB4RdSQT1cP2DxFp3IYZI=' https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://*.googletagservices.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://mtveryaituadyrcbnept.supabase.co https:; connect-src 'self' https://mtveryaituadyrcbnept.supabase.co https://artemis-gateway.artemisstudios.workers.dev https://cloudflareinsights.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; media-src 'self'; frame-src https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#311252">
   <meta name="description" content="Artemis Studios is an independent software studio. We design and build point of sale, business tools, apps and websites that work offline, on every device, with nothing locked behind a subscription.">
@@ -30,10 +30,10 @@
   <script>try{var r=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash){r.classList.add('word-intro');if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);setTimeout(function(){if(!window.__artemisIntroDone){window.__artemisIntroDone=true;r.classList.remove('word-intro');r.classList.add('word-written');dispatchEvent(new Event('artemis:intro-end'))}},5000)}}catch(e){}</script>
   <link rel="stylesheet" href="styles.css?v=20261216a">
   <link rel="stylesheet" href="blend.css?v=20261216a">
-  <script type="module" src="app.js?v=20261216a"></script>
+  <script type="module" src="app.js?v=20261216b"></script>
   <script type="module" src="motion.js?v=20261216b"></script>
   <script type="module" src="scroll.js?v=20261216a"></script>
-  <script type="module" src="home.js?v=20261216b"></script>
+  <script type="module" src="home.js?v=20261216c"></script>
   <script type="module" src="intro.js?v=20261215c"></script>
   <style>
     /* "Have an idea? Let's build it." box under What We Build. */
@@ -41,6 +41,7 @@
     .services-cta h3 { margin: 0 0 .35rem; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); }
     .services-cta p { margin: 0; max-width: 38rem; color: var(--muted); }
   </style>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2299790864126914" crossorigin="anonymous"></script>
 </head>
 <body>
   <canvas class="sky" aria-hidden="true"></canvas>
@@ -55,8 +56,8 @@
       <nav id="main-nav" class="main-nav" aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#studio">Studio</a>
+        <a href="articles.html">Articles</a>
+        <a href="about.html">About</a>
         <a class="button button-primary nav-cta" href="contact.html?topic=project">Start a Project</a>
       </nav>
       <a class="button button-primary header-cta" href="contact.html?topic=project">Start a Project</a>
@@ -107,14 +108,14 @@
     <section id="work" class="work-section">
       <div class="section-head">
         <h2>Our Work</h2>
-        <p>Products and experiments from the studio. Each one is marked with a moon phase, so you can see how far along it is.</p>
+        <p>Products made by the studio. Each one is marked with a moon phase: released, in beta, being built, or planned next.</p>
       </div>
 
       <div class="controls">
         <div class="filter-row" role="group" aria-label="Filter projects by collection">
           <button class="filter-chip active" data-filter="all">Everything</button>
         </div>
-        <div id="project-count" class="project-count" aria-live="polite">Loading projects…</div>
+        <div id="project-count" class="project-count" aria-live="polite">4 projects</div>
       </div>
 
       <div class="phase-guide" role="group" aria-label="Filter projects by release phase">
@@ -126,8 +127,8 @@
         </div>
       </div>
 
-      <div id="project-grid" class="project-grid" aria-live="polite"></div>
-      <p class="catalog-note">More is on the way. New projects show up here once they're ready for people to try.</p>
+      <div id="project-grid" class="project-grid" aria-live="polite"><article class="project-card"><a class="project-open" href="artemis-pos.html"><div class="project-visual"><div class="product-art planet-art accent-violet" aria-hidden="true"><span class="planet-orbit orbit-one"><i></i></span><span class="planet-orbit orbit-two"><i></i></span><span class="planet"><img class="planet-icon" src="https://mtveryaituadyrcbnept.supabase.co/storage/v1/object/public/project-files/artemis-pos/artwork-1795085549624-artemis-app-icon-v2.png" alt="" loading="lazy"></span></div><span class="project-status"><span class="phase-badge phase-gibbous" title="Gibbous: Beta"><svg class="moon-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><ellipse class="moon-shadow" cx="5.5" cy="12" rx="2.7" ry="8.5" /></svg><span>Beta</span></span></span></div><div class="project-body"><span class="project-type">Business Management</span><h3>Artemis POS</h3><p class="project-summary">A point of sale that keeps working when the internet doesn’t. Sell, track stock, manage staff and debts, and take cash, card or mobile money, on desktop and phone.</p><span class="project-action">Read more</span></div></a></article><article class="project-card"><a class="project-open" href="comparable.html"><div class="project-visual"><div class="product-art planet-art accent-teal" aria-hidden="true"><span class="planet-orbit orbit-one"><i></i></span><span class="planet-orbit orbit-two"><i></i></span><span class="planet"><img class="planet-icon" src="https://mtveryaituadyrcbnept.supabase.co/storage/v1/object/public/project-files/comparable/artwork-1796945933118-2803e8b325c14c019546bd3ae9413fd6.png" alt="" loading="lazy"></span></div><span class="project-status"><span class="phase-badge phase-crescent" title="Crescent: In development"><svg class="moon-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle class="moon-shadow" cx="16" cy="12" r="8" /></svg><span>In development</span></span></span></div><div class="project-body"><span class="project-type">Price Comparison</span><h3>Comparable</h3><p class="project-summary">Search once and see what every shop is charging for the same thing, cheapest first, with a link straight to each listing.</p><span class="project-action">Read more</span></div></a></article><article class="project-card"><a class="project-open" href="timely.html"><div class="project-visual"><div class="product-art planet-art accent-rose" aria-hidden="true"><span class="planet-orbit orbit-one"><i></i></span><span class="planet-orbit orbit-two"><i></i></span><span class="planet"><img class="planet-icon" src="https://mtveryaituadyrcbnept.supabase.co/storage/v1/object/public/project-files/timely/artwork-1797298637246-timely-icon-green-1024.webp" alt="" loading="lazy"></span></div><span class="project-status"><span class="phase-badge phase-new" title="New moon: Concept"><svg class="moon-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg><span>Concept</span></span></span></div><div class="project-body"><span class="project-type">Digital product</span><h3>Timely</h3><p class="project-summary">A simple reminder and planning app for everyday life. Timely keeps your habits, exams, content and money in one place, and moves the rest of your day for you when plans change.</p><span class="project-action">Read more</span></div></a></article><article class="project-card"><a class="project-open" href="seek.html"><div class="project-visual"><div class="product-art planet-art accent-rose" aria-hidden="true"><span class="planet-orbit orbit-one"><i></i></span><span class="planet-orbit orbit-two"><i></i></span><span class="planet"><img class="planet-icon" src="https://mtveryaituadyrcbnept.supabase.co/storage/v1/object/public/project-files/seek/artwork-1796946452953-favicon.svg" alt="" loading="lazy"></span></div><span class="project-status"><span class="phase-badge phase-new" title="New moon: Concept"><svg class="moon-symbol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /></svg><span>Concept</span></span></span></div><div class="project-body"><span class="project-type">Social Network</span><h3>Seek</h3><p class="project-summary">Say it without a face. A members-only social network where you join with no name, email or phone number, and post under names you invent.</p><span class="project-action">Read more</span></div></a></article></div>
+      <p class="catalog-note">Want something like this for your business? <a class="project-action" href="contact.html?topic=project">Start a project</a></p>
     </section>
 
     <!-- Client and partner work, kept apart from the studio's own products -->
@@ -422,7 +423,8 @@
         <a href="#work">Work</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
-        <a href="#studio">About</a>
+        <a href="about.html">About</a>
+        <a href="articles.html">Articles</a>
       </div>
       <div class="footer-col" id="footer-products">
         <h4>Products</h4>
@@ -441,7 +443,7 @@
       <a href="#top">Back to top</a>
     </div>
   </footer>
-<script type="module" src="site-details.js?v=20261213c"></script>
+<script type="module" src="site-details.js?v=20261216a"></script>
 <!-- Cloudflare Web Analytics (visitor counts, no cookies) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f4acd9effd7846359f0004b68f6de094"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
