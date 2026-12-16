@@ -231,7 +231,12 @@ export const getClient = () => {
 const PHASE_ORDER = { full: 0, gibbous: 1, crescent: 2, new: 3 };
 const byPhase = list => list.slice().sort((a, b) => (PHASE_ORDER[a.phase] ?? 3) - (PHASE_ORDER[b.phase] ?? 3));
 
+let pageMap = {};
+export const pagesReady = typeof location === 'undefined' ? Promise.resolve() : fetch('pages.json', { cache: 'no-cache' })
+  .then(r => (r.ok ? r.json() : {})).then(d => { pageMap = d?.pages && typeof d.pages === 'object' ? d.pages : {}; }).catch(() => {});
+
 export const loadLocal = async () => {
+  await pagesReady;
   try {
     const data = await fetch('projects.json').then(r => (r.ok ? r.json() : []));
     return Array.isArray(data) ? byPhase(data.map(normalize)) : [];
@@ -240,6 +245,7 @@ export const loadLocal = async () => {
 
 // The online catalogue, or null when it can't be reached (callers fall back to projects.json).
 export const loadOnline = async () => {
+  await pagesReady;
   try {
     const client = await getClient();
     if (!client) return null;
@@ -252,7 +258,10 @@ export const loadOnline = async () => {
   }
 };
 
-export const projectHref = project => `project.html?id=${encodeURIComponent(project.id)}`;
+// Projects with a full page of their own (written every hour by scripts/build-project-pages.mjs) link to it.
+// Until a project's page is written, project.html shows it.
+export const projectHref = project => pageMap[project.id]?.file || `project.html?id=${encodeURIComponent(project.id)}`;
+export const pageFor = id => pageMap[id]?.file || '';
 
 // Questions and answers, grouped by topic. Used on project pages and the Help page.
 export function faqMarkup(faqs, headingLevel = 3) {

@@ -1,4 +1,4 @@
-import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline, isStudio, creditText } from './catalog.js?v=20261216a';
+import { esc, categoryName, faqMarkup, videoCard, wireVideos, guideHref, GUIDE_KINDS, phaseInfo, phaseMarkup, projectArt, PLATFORMS, OS_NAMES, STORES, formatBytes, loadLocal, loadOnline, isStudio, creditText, pagesReady, pageFor } from './catalog.js?v=20261216b';
 
 // Client work: who it was for, with a link to them, and our part. Templates: an invitation to start one.
 function creditMarkup(p) {
@@ -28,7 +28,8 @@ const isLink = p => p.stores?.delivery === 'link';
 const linkOf = p => [p.stores?.web_app, p.projectUrl].find(u => /^https?:\/\//.test(String(u || ''))) || '';
 
 const root = document.querySelector('#project-root');
-const id = new URLSearchParams(location.search).get('id') || '';
+// project.html?id=… or a project's own page (artemis-pos.html), which names its project on the box.
+const id = new URLSearchParams(location.search).get('id') || root.dataset.id || '';
 
 // ── Icons (simple line drawings, one per kind of system) ──
 const ICONS = {
@@ -220,6 +221,8 @@ function render(p, visitor) {
   const phase = phaseInfo[p.phase] ? p.phase : 'new';
   document.title = `${p.name} — Artemis Studios`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', p.summary || `${p.name} from Artemis Studios.`);
+  document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute('content', p.summary || `${p.name} from Artemis Studios.`);
   const help = document.querySelector('#help-link');
   if (help) help.href = `contact.html?project=${encodeURIComponent(p.id)}&topic=support`;
   const helpLine = document.querySelector('#help-line');
@@ -487,6 +490,10 @@ viewer.addEventListener('keydown', event => {
 
 // ── Load ──
 (async () => {
+  // An old project.html?id=… link moves to the project's own page once it has one.
+  await pagesReady;
+  const own = pageFor(id);
+  if (own && !root.dataset.id) { location.replace(`${own}${location.hash}`); return; }
   const visitorPromise = detectVisitor();
   const local = (await loadLocal()).find(p => p.id === id);
   const visitor = await visitorPromise;
@@ -494,5 +501,6 @@ viewer.addEventListener('keydown', event => {
   const online = await loadOnline();
   const match = online?.find(p => p.id === id);
   if (match) render(match, visitor);
-  else if (!local) renderMissing();
+  // On a project's own page the written text stays if the database can't be reached.
+  else if (!local && !(root.dataset.id && online === null)) renderMissing();
 })();

@@ -1,0 +1,21 @@
+{
+ "built": "2026-12-16T17:28:21.991Z",
+ "pages": {
+  "timely": {
+   "file": "timely.html",
+   "updated": "2026-12-15T02:29:21.634+00:00"
+  },
+  "seek": {
+   "file": "seek.html",
+   "updated": "2026-12-15T00:36:00.752+00:00"
+  },
+  "comparable": {
+   "file": "comparable.html",
+   "updated": "2026-12-15T00:36:42.624+00:00"
+  },
+  "artemis-pos": {
+   "file": "artemis-pos.html",
+   "updated": "2026-12-16T08:47:01.883+00:00"
+  }
+ }
+}
